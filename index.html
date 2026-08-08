@@ -1,0 +1,3441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Faraz Bhai! 🎂 | 11 August Birthday Experience</title>
+  
+  <!-- Google Fonts & Tailwind CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-bento: #FFFBF5;
+      --card-white: #ffffff;
+      --card-rose: #FEF3C7; /* Soft sunshine amber gold */
+      --card-amber: #FEF3C7;
+      --card-sage: #E2ECE9;  /* Soft sage green */
+      --card-slate: #3D405B; /* Loyal slate navy */
+      --card-paper: #FFFDF9;
+      --text-dark: #2B2D42;  /* Deep readable text */
+      --text-muted: #5C6274;
+      --text-sage: #3D6B5E;
+      --accent-rose: #D97706; /* Vibrant Friendship Amber Gold (#D97706) */
+      --accent-rose-light: #F59E0B; /* Bright Sunshine Gold */
+      --gold-foil: #D4AF37;
+      --wa-bg: #EAE5D9;
+      --wa-bubble-in: #FFFFFF;
+      --wa-bubble-out: #DCF8C6;
+      --bento-shadow: 0 20px 40px rgba(217, 119, 6, 0.15), 0 8px 16px rgba(61, 64, 91, 0.06);
+      --font-display: 'Playfair Display', serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-cute: 'Fredoka', cursive;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      background-color: var(--bg-bento);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(254, 243, 199, 0.7) 0%, transparent 50%), 
+        radial-gradient(circle at 90% 80%, rgba(226, 236, 233, 0.7) 0%, transparent 50%);
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      padding: 24px 16px;
+    }
+
+    /* Canvas Background Particles */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top Floating Header Controls */
+    .header-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 300;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 6px 14px;
+      border-radius: 40px;
+      border: 1px solid rgba(254, 243, 199, 0.9);
+      box-shadow: 0 8px 25px rgba(217, 119, 6, 0.18);
+      justify-content: center;
+      max-width: 95vw;
+    }
+
+    /* Menu Grid & Interactive Option Buttons */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .menu-card-btn {
+      background: #ffffff;
+      border: 1.5px solid rgba(217, 119, 6, 0.15);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .menu-card-btn:hover, .menu-card-btn:active {
+      background: #FFFDF9;
+      border-color: var(--accent-rose);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.18);
+    }
+
+    .btn-pill {
+      background: #ffffff;
+      border: 1px solid rgba(61, 64, 91, 0.12);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: var(--font-cute);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      white-space: nowrap;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.25);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .btn-pill.primary {
+      background: var(--accent-rose);
+      color: #ffffff;
+      border-color: var(--accent-rose);
+    }
+    .btn-pill.primary:hover {
+      background: var(--accent-rose-light);
+      color: #ffffff;
+    }
+
+    /* Subtle breathing scale animation for Celebration Menu button */
+    #btn-toggle-menu {
+      animation: menuPulseBreathing 2.4s infinite ease-in-out;
+    }
+
+    @keyframes menuPulseBreathing {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 3px 10px rgba(217, 119, 6, 0.22);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow: 0 8px 22px rgba(217, 119, 6, 0.48);
+      }
+    }
+
+    /* BENTO GRID MAIN WRAPPER */
+    .bento-wrapper {
+      width: 100%;
+      max-width: 1180px;
+      margin-top: 65px;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(130px, auto);
+      gap: 20px;
+      z-index: 10;
+      position: relative;
+    }
+
+    /* Twinkling sparkle glint badge effect */
+    .sparkle-glint {
+      display: inline-block;
+      animation: twinkleGlint 2s infinite ease-in-out;
+      color: #f59e0b;
+      margin: 0 2px;
+    }
+
+    @keyframes twinkleGlint {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.85) rotate(0deg);
+        filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.3));
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(15deg);
+        filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.8));
+      }
+    }
+
+    /* Bento Card Base */
+    .bento-card {
+      background: var(--card-white);
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--bento-shadow);
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Bento Card Shimmer sweep on hover */
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: linear-gradient(
+        45deg,
+        transparent 45%,
+        rgba(255, 255, 255, 0.45) 50%,
+        transparent 55%
+      );
+      transform: rotate(30deg) translateY(-100%);
+      transition: transform 0.8s ease;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .bento-card:hover::before {
+      transform: rotate(30deg) translateY(100%);
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 25px 50px rgba(253, 226, 228, 0.5), 0 12px 24px rgba(74, 78, 105, 0.08);
+    }
+
+    /* BENTO ITEM 1: HERO 3D BOOK & GREETING CARD */
+    .bento-hero {
+      grid-column: span 7;
+      grid-row: span 4;
+      background: #ffffff;
+      border-radius: 40px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 540px;
+    }
+
+    /* 3D Book Stage Inside Hero Bento */
+    .stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1600px;
+    }
+
+    .book {
+      width: 580px;
+      height: 420px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .book.closed {
+      transform: translateX(-145px);
+    }
+
+    .book.open {
+      transform: translateX(0px);
+    }
+
+    .page {
+      width: 290px;
+      height: 420px;
+      position: absolute;
+      top: 0;
+      right: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+      border-radius: 12px 24px 24px 12px;
+    }
+
+    .page-side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      backface-visibility: hidden;
+      border-radius: 12px 24px 24px 12px;
+      overflow: hidden;
+    }
+
+    /* Front Cover Outer */
+    .cover-front {
+      background: linear-gradient(145deg, #ffffff, #fffbeb, #fef3c7);
+      border: 2px solid #fde68a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--bento-shadow);
+      position: relative;
+    }
+
+    .cover-date-badge {
+      background: var(--accent-rose);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: var(--font-cute);
+      font-size: 11px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .cover-title span {
+      color: var(--accent-rose);
+      font-style: italic;
+    }
+
+    .cover-body {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+      max-width: 230px;
+    }
+
+    .wax-seal {
+      width: 58px;
+      height: 58px;
+      background: radial-gradient(circle at 30% 30%, #f59e0b, #d97706, #b45309);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 22px;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.35);
+      animation: pulseSeal 2.5s infinite ease-in-out;
+      cursor: pointer;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .click-prompt {
+      font-family: var(--font-cute);
+      font-size: 11px;
+      color: var(--accent-rose);
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Cover Inner Left Side */
+    .cover-back {
+      background: #faf7f2;
+      transform: rotateY(180deg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(0,0,0,0.06);
+    }
+
+    /* Book Inner Pages */
+    .page-inner {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.02);
+    }
+
+    .page-left {
+      left: 0;
+      border-radius: 24px 12px 12px 24px;
+      box-shadow: -10px 15px 35px rgba(0,0,0,0.06);
+      z-index: 2;
+    }
+
+    .page-right {
+      right: 0;
+      border-radius: 12px 24px 24px 12px;
+      box-shadow: 10px 15px 35px rgba(0,0,0,0.06);
+      z-index: 1;
+    }
+
+    /* Page Content Styling */
+    .page-body {
+      padding: 20px 18px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+    }
+
+    .page-number {
+      position: absolute;
+      bottom: 10px;
+      font-family: var(--font-cute);
+      font-size: 10px;
+      color: #bbb;
+    }
+    .page-left .page-number { left: 18px; }
+    .page-right .page-number { right: 18px; }
+
+    /* Page 1: Heartfelt Dua & Wish Scrollable Area */
+    .letter-scroll-area {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding-right: 6px;
+      font-family: var(--font-hand);
+      font-size: 17px;
+      line-height: 1.45;
+      color: #382c42;
+    }
+
+    .letter-scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    .letter-scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(217, 119, 6, 0.3);
+      border-radius: 4px;
+    }
+
+    .dua-highlight-box {
+      background: rgba(254, 243, 199, 0.5);
+      border-left: 3px solid var(--accent-rose);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-size: 16px;
+    }
+
+    .signature-block {
+      margin-top: 8px;
+      text-align: right;
+      font-family: var(--font-hand);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-rose);
+    }
+
+    /* BENTO ITEM 2: LIVE COUNTDOWN TO 11 AUGUST */
+    .bento-countdown {
+      grid-column: span 5;
+      grid-row: span 2;
+      background: linear-gradient(135deg, #3D405B 0%, #202336 100%);
+      border-radius: 32px;
+      padding: 24px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .countdown-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .countdown-badge {
+      background: var(--accent-rose);
+      color: #ffffff;
+      font-family: var(--font-cute);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .cd-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+
+    .cd-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      color: #FEF3C7;
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-family: var(--font-cute);
+      font-size: 10px;
+      color: #C9ADA7;
+      text-transform: uppercase;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .countdown-sub {
+      font-size: 12px;
+      color: #F2E9E4;
+      font-family: var(--font-sans);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* BENTO ITEM 3: MUSIC PLAYER */
+    .bento-music {
+      grid-column: span 5;
+      grid-row: span 1;
+      background: var(--card-sage);
+      border-radius: 24px;
+      padding: 16px 20px;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .vinyl-disc {
+      width: 44px;
+      height: 44px;
+      background: radial-gradient(circle, #222 30%, #111 60%, #333 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .vinyl-disc::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: var(--accent-rose);
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .vinyl-disc.playing {
+      animation: spinVinyl 6s linear infinite;
+    }
+
+    @keyframes spinVinyl {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* BENTO ITEM 4: PAPER CHAT SCRAPBOOK WALL (Main Request Section) */
+    .bento-chat-wall {
+      grid-column: span 12;
+      background: var(--card-paper);
+      border-radius: 36px;
+      padding: 28px;
+      border: 2px dashed #E2ECE9;
+      box-shadow: 0 15px 35px rgba(74, 78, 105, 0.05);
+      position: relative;
+    }
+
+    .chat-wall-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .chat-wall-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tag {
+      background: #ffffff;
+      border: 1px solid rgba(74, 78, 105, 0.12);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-family: var(--font-cute);
+      font-size: 12px;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-tag.active, .filter-tag:hover {
+      background: var(--accent-rose);
+      color: #ffffff;
+      border-color: var(--accent-rose);
+    }
+
+    /* Paper Grid Layout for Chat Cards */
+    .paper-chat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 10px;
+      perspective: 1000px;
+    }
+
+    /* Aesthetic Paper WhatsApp Chat Card */
+    .paper-chat-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.04);
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.35s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .paper-chat-card:hover {
+      transform: translateY(-8px) rotateX(6deg) rotateY(-5deg) rotate(0.8deg) scale(1.02);
+      box-shadow: 0 22px 42px rgba(217, 119, 6, 0.2), 0 10px 20px rgba(61, 64, 91, 0.08);
+      z-index: 10;
+    }
+
+    .paper-chat-card:nth-child(even):hover {
+      transform: translateY(-8px) rotateX(-5deg) rotateY(6deg) rotate(-1.2deg) scale(1.02);
+    }
+
+    .paper-chat-card:nth-child(3n):hover {
+      transform: translateY(-8px) rotateX(6deg) rotateY(4deg) rotate(1deg) scale(1.02);
+    }
+
+    .paper-chat-card:hover .tape-top {
+      transform: translateX(-50%) translateZ(12px) rotate(-1deg);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    /* Scotch Tape Decor */
+    .tape-top {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1deg);
+      width: 80px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      z-index: 5;
+    }
+
+    .paper-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-cute);
+      font-size: 11px;
+      color: var(--accent-rose);
+      background: #FEF3C7;
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+
+    /* WhatsApp Chat Frame inside Paper Card */
+    .wa-chat-box {
+      background: #E5DDD5;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0);
+      background-size: 12px 12px;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    .wa-msg {
+      max-width: 88%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      line-height: 1.4;
+      position: relative;
+      word-break: break-word;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .wa-msg.in {
+      background: #ffffff;
+      align-self: flex-start;
+      border-top-left-radius: 2px;
+      color: #111827;
+    }
+
+    .wa-msg.out {
+      background: #E2F6C7;
+      align-self: flex-end;
+      border-top-right-radius: 2px;
+      color: #111827;
+    }
+
+    .wa-time {
+      font-size: 10px;
+      color: #888;
+      float: right;
+      margin-left: 8px;
+      margin-top: 4px;
+    }
+
+    .wa-reactions {
+      position: absolute;
+      bottom: -10px;
+      left: 10px;
+      background: #fff;
+      padding: 2px 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .wa-img-preview {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 4px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .paper-card-note {
+      font-family: var(--font-hand);
+      font-size: 16px;
+      color: var(--text-dark);
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* BENTO ITEM 5: ARTWORK & MEMORY POLAROID CARD */
+    .bento-art-card {
+      grid-column: span 6;
+      grid-row: span 2;
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* BENTO ITEM 6: FRIENDSHIP VAULT STICKERS */
+    .bento-vault {
+      grid-column: span 6;
+      grid-row: span 2;
+      background: var(--card-rose);
+      border-radius: 32px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bento-vault-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-rose);
+    }
+
+    .bento-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .bento-tag {
+      background: #ffffff;
+      color: var(--accent-rose);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .bento-tag:hover {
+      transform: scale(1.05);
+      background: var(--accent-rose);
+      color: #ffffff;
+    }
+
+    /* Cake Stage inside Book Tab */
+    .cake-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+    }
+
+    .cake {
+      width: 160px;
+      position: relative;
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    .cake-tier {
+      background: linear-gradient(to right, #fde68a, #fef3c7, #fde68a);
+      border-radius: 10px 10px 6px 6px;
+      margin: 0 auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      position: relative;
+    }
+
+    .cake-tier-bottom {
+      width: 140px;
+      height: 48px;
+      background: linear-gradient(to right, #f59e0b, #fef3c7, #f59e0b);
+    }
+
+    .cake-tier-top {
+      width: 100px;
+      height: 38px;
+      background: linear-gradient(to right, #81b29a, #e2ece9, #81b29a);
+    }
+
+    .cake-frosting {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: #ffffff;
+      border-radius: 8px 8px 10px 10px;
+    }
+
+    .candles-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      position: absolute;
+      top: -22px;
+      left: 0;
+      right: 0;
+    }
+
+    .candle {
+      width: 8px;
+      height: 24px;
+      background: repeating-linear-gradient(45deg, #ffd54f, #ffd54f 4px, #ffb300 4px, #ffb300 8px);
+      border-radius: 3px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .flame {
+      width: 10px;
+      height: 16px;
+      background: radial-gradient(ellipse at bottom, #ffee55, #ff7043 60%, transparent 90%);
+      border-radius: 50% 50% 35% 35%;
+      position: absolute;
+      top: -16px;
+      left: -1px;
+      animation: flameFlicker 0.8s infinite alternate ease-in-out;
+      box-shadow: 0 0 10px #ffb300;
+      transition: all 0.3s ease;
+    }
+
+    .flame.extinguished {
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: rotate(-2deg) scale(1); }
+      100% { transform: rotate(3deg) scale(1.08); }
+    }
+
+    .wish-btn {
+      margin-top: 12px;
+      background: var(--accent-rose);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-family: var(--font-cute);
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
+      transition: all 0.25s;
+    }
+
+    .wish-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    /* Reasons List */
+    .reasons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .reason-item {
+      background: #faf7f2;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      border-left: 3px solid var(--accent-rose);
+    }
+
+    .book-nav {
+      position: absolute;
+      bottom: -45px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 20;
+    }
+
+    /* DRAGGABLE STICKERS LAYER */
+    .sticker-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 250;
+    }
+
+    .sticker {
+      position: absolute;
+      pointer-events: auto;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      filter: drop-shadow(0 6px 16px rgba(0,0,0,0.12));
+    }
+
+    .sticker:active {
+      cursor: grabbing;
+      transform: scale(1.12) rotate(6deg) !important;
+      z-index: 999 !important;
+    }
+
+    .stk-polaroid {
+      background: #ffffff;
+      padding: 6px 6px 12px 6px;
+      border-radius: 6px;
+      width: 110px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .stk-polaroid img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+    .stk-polaroid span {
+      font-family: var(--font-hand);
+      font-size: 12px;
+      color: #333;
+    }
+
+    .stk-badge {
+      background: linear-gradient(135deg, #ffd54f, #ffb300);
+      color: #3e2723;
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-family: var(--font-cute);
+      font-size: 12px;
+      font-weight: 700;
+      border: 2px solid #fff;
+    }
+
+    .stk-emoji {
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    /* MODAL OVERLAYS */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 45, 67, 0.65);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      padding: 32px 26px;
+      border-radius: 32px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+      border: 2px solid var(--card-rose);
+      transform: scale(0.88);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-card::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-card::-webkit-scrollbar-thumb {
+      background: var(--accent-rose);
+      border-radius: 6px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    /* Floating Wish Bubbles Container */
+    #wish-bubbles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99999;
+      overflow: hidden;
+    }
+
+    .wish-bubble {
+      position: absolute;
+      bottom: -70px;
+      padding: 10px 18px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--accent-rose);
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.22), 0 4px 12px rgba(61, 64, 91, 0.08);
+      font-family: var(--font-cute);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: floatUpWish 4.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUpWish {
+      0% {
+        transform: translateY(0) scale(0.5) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+        transform: translateY(-90px) scale(1.08) rotate(var(--rot-start, -3deg));
+      }
+      50% {
+        transform: translateY(-45vh) scale(1) rotate(var(--rot-mid, 4deg));
+      }
+      80% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-108vh) scale(0.85) rotate(var(--rot-end, -5deg));
+        opacity: 0;
+      }
+    }
+
+    .modal-dua-text {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: #382c42;
+      line-height: 1.7;
+      text-align: left;
+      margin: 16px 0;
+      background: #FAF7F2;
+      padding: 16px;
+      border-radius: 16px;
+      border-left: 4px solid var(--accent-rose);
+    }
+
+    .close-modal-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #F1F3F5;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
+      color: #555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Nav Tab Active State */
+    .nav-tab-btn.active {
+      background: var(--accent-rose) !important;
+      color: #ffffff !important;
+      border-color: var(--accent-rose) !important;
+    }
+
+    /* Comprehensive Fluid Responsive Media Queries */
+    @media (max-width: 1024px) {
+      .bento-hero { grid-column: span 12; grid-row: auto; min-height: 500px; }
+      .bento-countdown { grid-column: span 7; grid-row: auto; }
+      .bento-music { grid-column: span 5; grid-row: auto; }
+      .bento-vault { grid-column: span 12; }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px 10px;
+      }
+
+      .header-bar {
+        top: 8px;
+        padding: 6px 12px;
+        gap: 6px;
+        max-width: 96vw;
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+        border-radius: 30px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .header-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .btn-pill {
+        padding: 6px 12px;
+        font-size: 11px;
+        flex-shrink: 0;
+      }
+
+      .bento-wrapper {
+        margin-top: 55px;
+        margin-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+      }
+
+      .bento-card {
+        border-radius: 24px;
+        padding: 16px 14px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .bento-hero {
+        min-height: auto;
+        padding: 16px 10px 58px 10px;
+      }
+
+      .stage {
+        perspective: 1000px;
+        width: 100%;
+      }
+
+      .book {
+        width: 100%;
+        max-width: 330px;
+        height: 430px;
+        margin: 0 auto;
+      }
+
+      .book.closed {
+        transform: translateX(0);
+      }
+      .book.open {
+        transform: translateX(0);
+      }
+
+      .page {
+        width: 100%;
+        height: 430px;
+      }
+
+      .page-left {
+        display: none !important;
+      }
+
+      .page-body {
+        padding: 16px 14px;
+      }
+
+      .cover-title {
+        font-size: 24px;
+      }
+
+      .cover-body {
+        font-size: 11px;
+        max-width: 200px;
+      }
+
+      .book-nav {
+        bottom: -50px;
+        width: 100%;
+        justify-content: center;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+
+      .book-nav .btn-pill {
+        padding: 5px 8px;
+        font-size: 10px;
+      }
+
+      .countdown-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+
+      .cd-box {
+        padding: 8px 2px;
+        border-radius: 12px;
+      }
+
+      .cd-val {
+        font-size: clamp(16px, 4.5vw, 22px);
+      }
+
+      .cd-lbl {
+        font-size: 8px;
+      }
+
+      .bento-chat-wall {
+        padding: 16px 12px;
+        border-radius: 24px;
+      }
+
+      .chat-wall-title {
+        font-size: 18px;
+      }
+
+      .chat-filters {
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .chat-filters::-webkit-scrollbar {
+        display: none;
+      }
+
+      .paper-chat-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .paper-chat-card {
+        padding: 12px;
+        border-radius: 18px;
+      }
+
+      .wa-msg {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      .sticker {
+        touch-action: none;
+      }
+
+      .stk-polaroid {
+        width: 85px;
+        padding: 4px 4px 8px 4px;
+      }
+      .stk-polaroid img {
+        height: 60px;
+      }
+      .stk-polaroid span {
+        font-size: 10px;
+      }
+      .stk-badge {
+        padding: 5px 10px;
+        font-size: 10px;
+      }
+      .stk-emoji {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .book {
+        max-width: 295px;
+        height: 410px;
+      }
+      .page {
+        height: 410px;
+      }
+      .cover-title {
+        font-size: 20px;
+      }
+      .letter-scroll-area {
+        font-size: 15px;
+      }
+      .modal-card {
+        padding: 18px 12px;
+      }
+      .modal-title {
+        font-size: 20px;
+      }
+      .modal-dua-text {
+        font-size: 12px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Bokeh Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Floating Wish Bubbles Overlay Container -->
+  <div id="wish-bubbles-container"></div>
+
+  <!-- Top Floating Header Controls -->
+  <div class="header-bar">
+    <button class="btn-pill primary" id="btn-toggle-menu" onclick="openMenuModal()">
+      <span class="sparkle-glint">✦</span> <b>Celebration Menu</b> <span class="sparkle-glint">✦</span>
+    </button>
+    <button class="btn-pill" id="btn-toggle-book">
+      <span>📖</span> <span id="toggle-text">Open Card</span>
+    </button>
+    <button class="btn-pill" id="btn-open-dua">
+      <span>🤲🏻</span> Birthday Dua
+    </button>
+  </div>
+
+  <!-- BENTO GRID MAIN CONTAINER -->
+  <div class="bento-wrapper">
+
+    <!-- BENTO CARD 1: HERO 3D BOOK & HEARTFELT WISH -->
+    <div class="bento-card bento-hero">
+      <div class="stage">
+        <div class="book closed" id="birthday-book">
+          
+          <!-- FRONT COVER PAGE -->
+          <div class="page" id="page-cover" style="z-index: 10;">
+            <div class="page-side cover-front" id="cover-click-target">
+              <div class="cover-date-badge"><span class="sparkle-glint">✦</span> 11 AUGUST SPECIAL <span class="sparkle-glint">✦</span></div>
+              <div class="cover-title">Happy <span>Birthday</span><br>Faraz Bhai! 🎂 <span class="sparkle-glint">✨</span></div>
+              <div class="cover-body">
+                To my best friend — May Allah bless your life with health, happiness, peace & endless success always! 🤲🏻✨
+              </div>
+              <div class="wax-seal">
+                <span>💌</span>
+              </div>
+              <div class="click-prompt">Tap to Open Card ✨</div>
+            </div>
+
+            <!-- COVER BACK SIDE (Inside Left Page) -->
+            <div class="page-side cover-back">
+              <div style="font-family: var(--font-hand); font-size: 20px; color: #777; text-align: center;">
+                "11 August — A day to celebrate an amazing human."
+              </div>
+              <div style="text-align: center; border-radius: 12px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                <!-- Chibi Artwork Preview -->
+                <svg viewBox="0 0 400 250" width="100%" height="150">
+                  <rect width="400" height="250" fill="#3D405B"/>
+                  <circle cx="200" cy="120" r="100" fill="none" stroke="#FEF3C7" stroke-width="2"/>
+                  <text x="200" y="50" font-family="'Caveat', cursive" font-size="28" fill="#F59E0B" text-anchor="middle">Happy Birthday</text>
+                  <text x="200" y="90" font-family="'Fredoka', cursive" font-size="34" fill="#FFFFFF" font-weight="bold" text-anchor="middle">FARAZ &amp; ELVINA</text>
+                  <text x="200" y="130" font-family="'Fredoka', cursive" font-size="18" fill="#FFD54F" text-anchor="middle">🎂 11 AUGUST 🎂</text>
+                  <text x="200" y="180" font-family="'Caveat', cursive" font-size="22" fill="#E2ECE9" text-anchor="middle">Best Friends Forever ✨</text>
+                </svg>
+              </div>
+              <div style="font-family: var(--font-cute); font-size: 12px; color: #888; text-align: center;">
+                With prayers & love, Elvina 💕
+              </div>
+            </div>
+          </div>
+
+          <!-- INNER PAGE 1: HEARTFELT BIRTHDAY PARAGRAPH -->
+          <div class="page page-left page-inner" style="z-index: 1;">
+            <div class="page-body">
+              <div class="page-title">
+                <span>✨🎂🤍</span> Happy Birthday Faraz Bhai!
+              </div>
+              
+              <div class="letter-scroll-area">
+                On your special day, I just want to wish you a very <b>Happy Birthday 🎉🎂🥳</b> and pray that this new year of your life brings you nothing but happiness, peace, success, and countless beautiful moments. ✨🌙🤍<br><br>
+                Some people have qualities that make them special, and you are definitely one of those people. 🫶🏻✨ Your kindness, your way of understanding others, your support, your respect, and the way you stand by the people you care about are some of the things that make you a truly good person. 🤍🫂🌟<br><br>
+                May Allah always keep you surrounded by people who genuinely care about you. 🤍🫶🏻 May He protect you from every difficulty, 🤲🏻🛡️ keep every sadness away from you, and open doors of opportunities, happiness, and success for you. 🚪✨🌙 May He give you the strength to overcome every challenge, 💪🏻🤍 the patience to face every situation, and the happiness that your heart truly deserves. 🥹❤️✨<br><br>
+                My prayers for you are simple: 🤲🏻🌙 may Allah bless your life with good health, endless happiness, peace of heart, success in every step, and a future filled with beautiful memories. ✨🌸💫 May every sincere wish of yours come true at the right time. 🤍✨ May Allah keep you safe, happy, successful, and blessed always. 🤲🏻❤️🕊️<br><br>
+                Once again, <b>Happy Birthday, Faraz Bhai! 🎂🎉🥳❤️✨</b> Stay the same genuine, kind, and strong person you are. 🫂🤍 May this birthday mark the beginning of your best and most beautiful chapter yet. 🌟📖✨ Allah always bless you, protect you, give you endless happiness, and keep you smiling. <b>Ameen. 🤲🏻❤️🌙🫶🏻✨🎂</b>
+              </div>
+
+              <div class="signature-block">
+                With endless prayers,<br>
+                Elvina 🌸
+                <div class="stamped-sig-box" style="display: none; margin-top: 6px;">
+                  <img class="stamped-signature-img" src="" alt="Digital Signature" style="max-width: 140px; max-height: 46px; border-bottom: 2px solid var(--accent-rose); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));" />
+                </div>
+                <div style="margin-top: 8px;">
+                  <button class="btn-pill primary" style="font-size: 11px; padding: 5px 12px;" onclick="openVirtualGiftModal()">
+                    🎁 Unbox Gift &amp; Sign Card ✍️
+                  </button>
+                </div>
+              </div>
+              <div class="page-number">Page 1</div>
+            </div>
+          </div>
+
+          <!-- INNER PAGE 2, 3, 4: TABS -->
+          <div class="page page-right page-inner" id="page-content-right" style="z-index: 1;">
+            
+            <!-- TAB 0: HEARTFELT LETTER (Accessible via tab on mobile & desktop) -->
+            <div class="page-body" id="tab-letter" style="display: none;">
+              <div class="page-title">
+                <span>✨🎂🤍</span> Happy Birthday Faraz Bhai!
+              </div>
+              
+              <div class="letter-scroll-area">
+                On your special day, I just want to wish you a very <b>Happy Birthday 🎉🎂🥳</b> and pray that this new year of your life brings you nothing but happiness, peace, success, and countless beautiful moments. ✨🌙🤍<br><br>
+                Some people have qualities that make them special, and you are definitely one of those people. 🫶🏻✨ Your kindness, your way of understanding others, your support, your respect, and the way you stand by the people you care about are some of the things that make you a truly good person. 🤍🫂🌟<br><br>
+                May Allah always keep you surrounded by people who genuinely care about you. 🤍🫶🏻 May He protect you from every difficulty, 🤲🏻🛡️ keep every sadness away from you, and open doors of opportunities, happiness, and success for you. 🚪✨🌙 May He give you the strength to overcome every challenge, 💪🏻🤍 the patience to face every situation, and the happiness that your heart truly deserves. 🥹❤️✨<br><br>
+                My prayers for you are simple: 🤲🏻🌙 may Allah bless your life with good health, endless happiness, peace of heart, success in every step, and a future filled with beautiful memories. ✨🌸💫 May every sincere wish of yours come true at the right time. 🤍✨ May Allah keep you safe, happy, successful, and blessed always. 🤲🏻❤️🕊️<br><br>
+                Once again, <b>Happy Birthday, Faraz Bhai! 🎂🎉🥳❤️✨</b> Stay the same genuine, kind, and strong person you are. 🫂🤍 May this birthday mark the beginning of your best and most beautiful chapter yet. 🌟📖✨ Allah always bless you, protect you, give you endless happiness, and keep you smiling. <b>Ameen. 🤲🏻❤️🌙🫶🏻✨🎂</b>
+              </div>
+
+              <div class="signature-block">
+                With endless prayers,<br>
+                Elvina 🌸
+                <div class="stamped-sig-box" style="display: none; margin-top: 6px;">
+                  <img class="stamped-signature-img" src="" alt="Digital Signature" style="max-width: 140px; max-height: 46px; border-bottom: 2px solid var(--accent-rose); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));" />
+                </div>
+                <div style="margin-top: 8px;">
+                  <button class="btn-pill primary" style="font-size: 11px; padding: 5px 12px;" onclick="openVirtualGiftModal()">
+                    🎁 Unbox Gift &amp; Sign Card ✍️
+                  </button>
+                </div>
+              </div>
+              <div class="page-number">Letter</div>
+            </div>
+
+            <!-- TAB 1: MEMORIES SCRAPBOOK -->
+            <div class="page-body" id="tab-scrapbook">
+              <div class="page-title">
+                <span>📸</span> 11 August Scrapbook
+              </div>
+              
+              <div style="background: #faf7f2; padding: 12px; border-radius: 12px; border: 1px dashed var(--accent-rose); margin-bottom: 10px;">
+                <div style="font-family: var(--font-cute); font-size: 13px; color: var(--accent-rose); margin-bottom: 4px;">
+                  🌟 Today's Highlight
+                </div>
+                <div style="font-family: var(--font-sans); font-size: 12px; color: #555;">
+                  Faraz Bhai's birthday on 11th August! Celebrating the gaming partner, wise advisor, and best friend.
+                </div>
+              </div>
+
+              <!-- Memory Jar Capsule -->
+              <div style="background: #ffffff; border-radius: 12px; padding: 10px; border: 1px solid #eee; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+                <div style="font-family: var(--font-cute); font-size: 12px; color: var(--accent-rose); margin-bottom: 6px; display: flex; justify-content: space-between;">
+                  <span>🏺 Secret Memory Jar</span>
+                  <span style="font-size: 10px; color: #999;">Tap capsule!</span>
+                </div>
+                <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                  <span class="bento-tag" style="padding: 3px 8px; font-size: 11px;" onclick="showMemory(0)">Game Night 🎮</span>
+                  <span class="bento-tag" style="padding: 3px 8px; font-size: 11px;" onclick="showMemory(1)">Kiddu Banter 🧸</span>
+                  <span class="bento-tag" style="padding: 3px 8px; font-size: 11px;" onclick="showMemory(2)">Battle Savior 🛡️</span>
+                  <span class="bento-tag" style="padding: 3px 8px; font-size: 11px;" onclick="showMemory(3)">Lifetime Advice 💡</span>
+                </div>
+                <div id="memory-text" style="margin-top: 8px; font-family: var(--font-hand); font-size: 15px; color: #444; min-height: 36px; background: #FFFDF9; padding: 6px 8px; border-radius: 8px; border-left: 3px solid var(--accent-rose);">
+                  ✨ Tap any capsule above to read a secret memory note!
+                </div>
+              </div>
+
+              <div class="page-number">Page 2</div>
+            </div>
+
+            <!-- TAB 2: INTERACTIVE CAKE -->
+            <div class="page-body" id="tab-cake" style="display: none;">
+              <div class="page-title">
+                <span>🎂</span> 11 August Birthday Cake
+              </div>
+              <div class="cake-stage">
+                <div style="font-family: var(--font-cute); font-size: 12px; color: #666;">
+                  Tap candles to blow them out for Faraz! 🕯️
+                </div>
+
+                <div class="cake">
+                  <div class="candles-row">
+                    <div class="candle" onclick="blowCandle(0)">
+                      <div class="flame" id="flame-0"></div>
+                    </div>
+                    <div class="candle" onclick="blowCandle(1)">
+                      <div class="flame" id="flame-1"></div>
+                    </div>
+                    <div class="candle" onclick="blowCandle(2)">
+                      <div class="flame" id="flame-2"></div>
+                    </div>
+                  </div>
+                  <div class="cake-tier cake-tier-top">
+                    <div class="cake-frosting"></div>
+                  </div>
+                  <div class="cake-tier cake-tier-bottom">
+                    <div class="cake-frosting"></div>
+                  </div>
+                </div>
+
+                <button class="wish-btn" onclick="blowAllCandles()">
+                  ✨ Blow All & Make Wish
+                </button>
+              </div>
+              <div class="page-number">Page 3</div>
+            </div>
+
+            <!-- TAB 3: WHY FARAZ IS SPECIAL -->
+            <div class="page-body" id="tab-reasons" style="display: none;">
+              <div class="page-title">
+                <span>⭐</span> Why Faraz Is Special
+              </div>
+              <div class="reasons-list">
+                <div class="reason-item">
+                  <span>🤲🏻</span>
+                  <span>Kindhearted, respectful, & genuinely caring person.</span>
+                </div>
+                <div class="reason-item">
+                  <span>🛡️</span>
+                  <span>Stands by the people he cares about through everything.</span>
+                </div>
+                <div class="reason-item">
+                  <span>🎮</span>
+                  <span>The ultimate FreeFire gaming & banter partner!</span>
+                </div>
+                <div class="reason-item">
+                  <span>💡</span>
+                  <span>Gives sincere advice and understands everyone.</span>
+                </div>
+              </div>
+              <div class="page-number">Page 4</div>
+            </div>
+
+          </div>
+
+          <!-- BOOK NAV BUTTONS -->
+          <div class="book-nav">
+            <button class="btn-pill nav-tab-btn" id="nav-btn-letter" onclick="switchTab('letter')">
+              📜 Letter
+            </button>
+            <button class="btn-pill nav-tab-btn active" id="nav-btn-scrapbook" onclick="switchTab('scrapbook')">
+              📸 Scrapbook
+            </button>
+            <button class="btn-pill nav-tab-btn" id="nav-btn-cake" onclick="switchTab('cake')">
+              🎂 Cake
+            </button>
+            <button class="btn-pill nav-tab-btn" id="nav-btn-reasons" onclick="switchTab('reasons')">
+              ⭐ Special
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- BENTO CARD 2: LIVE COUNTDOWN TO 11 AUGUST -->
+    <div class="bento-card bento-countdown">
+      <div class="countdown-header">
+        <span style="font-family: var(--font-cute); font-size: 14px; color: #FFE5EC; font-weight: 600;">🎂 Birthday Countdown</span>
+        <span class="countdown-badge">11 AUGUST</span>
+      </div>
+
+      <div class="countdown-grid">
+        <div class="cd-box">
+          <div class="cd-val" id="cd-days">00</div>
+          <div class="cd-lbl">Days</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-val" id="cd-hours">00</div>
+          <div class="cd-lbl">Hours</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-val" id="cd-mins">00</div>
+          <div class="cd-lbl">Mins</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-val" id="cd-secs">00</div>
+          <div class="cd-lbl">Secs</div>
+        </div>
+      </div>
+
+      <div class="countdown-sub" id="cd-status">
+        <span>✨</span> Counting down to Faraz Bhai's special day!
+      </div>
+    </div>
+
+    <!-- BENTO CARD 3: MUSIC PLAYER -->
+    <div class="bento-card bento-music" id="vinyl-player" onclick="openSongModal()">
+      <div class="vinyl-disc" id="vinyl-disc"></div>
+      <div style="flex-grow: 1;">
+        <p style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-rose);">Faraz's Bday Song 🎵</p>
+        <p style="font-size: 14px; font-weight: 700; color: var(--text-dark);">Happy Birthday Track 🎶</p>
+        <p style="font-size: 11px; color: var(--text-muted);" id="music-status">Tap to Listen &amp; Watch YouTube Video</p>
+      </div>
+      <button class="btn-pill primary" style="font-size: 12px; padding: 6px 12px; pointer-events: none; font-weight: 700;">
+        ▶ Play Song
+      </button>
+    </div>
+
+    <!-- BENTO CARD 4: PAPER CHAT SCRAPBOOK WALL (Main Requested Section) -->
+    <div class="bento-card bento-chat-wall" id="paper-scrapbook">
+      <div class="chat-wall-header">
+        <div class="chat-wall-title">
+          <span>📜💬</span> Faraz &amp; Elvina's Chat Scrapbook
+        </div>
+        <div class="chat-filters">
+          <button class="filter-tag active" onclick="filterChats('all')">All Notes</button>
+          <button class="filter-tag" onclick="filterChats('funny')">Funny Banter 💀</button>
+          <button class="filter-tag" onclick="filterChats('gaming')">Gaming 🎮</button>
+          <button class="filter-tag" onclick="filterChats('care')">Support &amp; Care 🤍</button>
+          <button class="filter-tag" onclick="filterChats('art')">11 August Art 🎨</button>
+        </div>
+      </div>
+
+      <!-- Grid of Paper Chat Cards -->
+      <div class="paper-chat-grid">
+
+        <!-- CARD 1: Expert Banter -->
+        <div class="paper-chat-card" data-category="funny" onclick="openChatDetail(0)">
+          <div class="tape-top"></div>
+          <div class="paper-card-badge">📜 Expert Speeches • 1:13 PM</div>
+
+          <div class="wa-chat-box">
+            <div class="wa-msg in">
+              Maine AIK umer guzari in cheezou Mai Tum ab mujy btao gye voting abusing banning kese Hoti 💀🤌🏻
+              <span class="wa-time">1:13 PM</span>
+              <div class="wa-reactions">😂😭 <span>2</span></div>
+            </div>
+          </div>
+
+          <div class="paper-card-note">
+            <span>"When Faraz Bhai asserts his senior expert authority!" 😂</span>
+            <span style="font-size: 18px;">🔍</span>
+          </div>
+        </div>
+
+        <!-- CARD 2: FreeFire Gaming Clip Chat -->
+        <div class="paper-chat-card" data-category="gaming" onclick="openChatDetail(1)">
+          <div class="tape-top"></div>
+          <div class="paper-card-badge">🎮 Game Night • 7:27 PM</div>
+
+          <div class="wa-chat-box">
+            <div class="wa-msg out">Game aa <span class="wa-time">7:03 PM ✓✓</span></div>
+            <div class="wa-msg in">Ok <span class="wa-time">7:16 PM</span></div>
+            <div class="wa-msg out">Raat ma khelu ge ab 😒🤌🏻 <span class="wa-time">7:26 PM ✓✓</span></div>
+            <div class="wa-msg in">
+              r pro player status lgne wla
+              <!-- Simulated FreeFire Screenshot -->
+              <svg viewBox="0 0 300 130" class="wa-img-preview">
+                <rect width="300" height="130" fill="#2E3440"/>
+                <rect x="10" y="10" width="280" height="110" fill="#3B4252" rx="6"/>
+                <text x="150" y="45" font-family="'Fredoka', cursive" font-size="14" fill="#E5E9F0" text-anchor="middle">🎯 Free Fire Battle Clip</text>
+                <text x="150" y="70" font-family="'Inter', sans-serif" font-size="12" fill="#A3BE8C" text-anchor="middle">Player: ElvinaRose 🌸</text>
+                <circle cx="150" cy="95" r="14" fill="#D97706"/>
+                <polygon points="146,89 156,95 146,101" fill="#FFFFFF"/>
+              </svg>
+              <span class="wa-time">7:27 PM</span>
+              <div class="wa-reactions">🙂</div>
+            </div>
+          </div>
+
+          <div class="paper-card-note">
+            <span>"Pro player status loading..." 🎯</span>
+            <span style="font-size: 18px;">🔍</span>
+          </div>
+        </div>
+
+        <!-- CARD 3: Brotherly Support & Fighting -->
+        <div class="paper-chat-card" data-category="care" onclick="openChatDetail(2)">
+          <div class="tape-top"></div>
+          <div class="paper-card-badge">🤍 Sincere Heart • 1:56 AM</div>
+
+          <div class="wa-chat-box">
+            <div class="wa-msg in">
+              AIK Bhan thi Jo mujha Bhai mou se khti thi Dil SE NHI or mujpr yakeen ni tah...<br><br>
+              Or uske Liye humne logou se larai tk ki usky Liye Kiya Kuch ni krha 🥹 KHEIR chorou bhana
+              <span class="wa-time">1:56 AM</span>
+              <div class="wa-reactions">😂</div>
+            </div>
+          </div>
+
+          <div class="paper-card-note">
+            <span>"Proof that Faraz Bhai always stands up for his sister!" 🛡️</span>
+            <span style="font-size: 18px;">🔍</span>
+          </div>
+        </div>
+
+        <!-- CARD 4: Battle Savior -->
+        <div class="paper-chat-card" data-category="gaming" onclick="openChatDetail(3)">
+          <div class="tape-top"></div>
+          <div class="paper-card-badge">🛡️ Battle Savior • Late Night</div>
+
+          <div class="wa-chat-box">
+            <div class="wa-msg in">
+              Uska battle bcahne wla Kon tah pouchna Mai tah pouchna usse 🥹 SBSE ziada larky Maine diye or Laya sbko Mai...
+              <span class="wa-time">2:05 AM</span>
+            </div>
+          </div>
+
+          <div class="paper-card-note">
+            <span>"The ultimate carrying MVP in every match!" 🏆</span>
+            <span style="font-size: 18px;">🔍</span>
+          </div>
+        </div>
+
+        <!-- CARD 5: Kiddu & Drama Banter -->
+        <div class="paper-chat-card" data-category="funny" onclick="openChatDetail(4)">
+          <div class="tape-top"></div>
+          <div class="paper-card-badge">🧸 Kiddu Banter • 2:15 AM</div>
+
+          <div class="wa-chat-box">
+            <div class="wa-msg out">Abhi khri thi Mai Gali nhi deinti 😒<span class="wa-time">2:15 AM ✓✓</span></div>
+            <div class="wa-msg out">Uh deserve krty<span class="wa-time">2:15 AM ✓✓</span></div>
+            <div class="wa-msg in">Ok 💔<span class="wa-time">2:15 AM</span></div>
+            <div class="wa-msg in">Khabi ni shakal dekhaunga ab apko 😒<span class="wa-time">2:15 AM</span></div>
+            <div class="wa-msg in">khyl rkhye ❤️👉🏻<span class="wa-time">2:16 AM</span></div>
+            <div class="wa-msg out">😂<span class="wa-time">2:17 AM ✓✓</span></div>
+          </div>
+
+          <div class="paper-card-note">
+            <span>"Classic dramatics: 'Khabi ni shakal dekhaunga' -> 'khyl rkhye ❤️'"</span>
+            <span style="font-size: 18px;">🔍</span>
+          </div>
+        </div>
+
+        <!-- CARD 6: Always Ready for Game -->
+        <div class="paper-chat-card" data-category="gaming" onclick="openChatDetail(5)">
+          <div class="tape-top"></div>
+          <div class="paper-card-badge">🥹 Loyal Gaming Buddy • 11:39 PM</div>
+
+          <div class="wa-chat-box">
+            <div class="wa-msg out">Khelni ha abhi uhh ny<span class="wa-time">11:38 PM ✓✓</span></div>
+            <div class="wa-msg in">Kiya<span class="wa-time">11:38 PM</span></div>
+            <div class="wa-msg out">Game 🙄🙄<span class="wa-time">11:38 PM ✓✓</span></div>
+            <div class="wa-msg in">Tum khti tw ajaunga 🥹😩🤌🏻<span class="wa-time">11:39 PM</span></div>
+          </div>
+
+          <div class="paper-card-note">
+            <span>"No matter what time it is: 'Tum khti tw ajaunga!'" 💖</span>
+            <span style="font-size: 18px;">🔍</span>
+          </div>
+        </div>
+
+        <!-- CARD 7: 11 August Chibi Artwork Card -->
+        <div class="paper-chat-card" data-category="art" onclick="openChatDetail(6)">
+          <div class="tape-top"></div>
+          <div class="paper-card-badge">🎨 11 August Art • Birthday Special</div>
+
+          <div style="background: #111; padding: 12px; border-radius: 12px; text-align: center; border: 2px solid #F59E0B;">
+            <svg viewBox="0 0 400 300" width="100%" height="160">
+              <rect width="400" height="300" fill="#1E1E2E" rx="12"/>
+              <!-- Glow ring -->
+              <circle cx="200" cy="150" r="120" fill="none" stroke="#FEF3C7" stroke-width="2" stroke-dasharray="6,6"/>
+              <text x="200" y="50" font-family="'Caveat', cursive" font-size="28" fill="#F59E0B" text-anchor="middle">Happy Birthday ♡</text>
+              <text x="200" y="85" font-family="'Fredoka', cursive" font-size="32" fill="#FFFFFF" text-anchor="middle">FARAZ &amp; ELVINA</text>
+              <text x="200" y="130" font-family="'Fredoka', cursive" font-size="22" fill="#FFD54F" text-anchor="middle">11 AUGUST</text>
+              <!-- Cake SVG -->
+              <rect x="130" y="180" width="140" height="50" fill="#8D5B4C" rx="6"/>
+              <rect x="150" y="150" width="100" height="30" fill="#D97706" rx="4"/>
+              <text x="200" y="210" font-family="'Fredoka', cursive" font-size="14" fill="#FFFFFF" text-anchor="middle">11 AUGUST CAKE</text>
+            </svg>
+          </div>
+
+          <div class="paper-card-note">
+            <span>"Cute Chibi Faraz &amp; Elvina Birthday Cake Scene" 🎂</span>
+            <span style="font-size: 18px;">🔍</span>
+          </div>
+        </div>
+
+        <!-- CARD 8: 11 August Puppy Wish Notebook -->
+        <div class="paper-chat-card" data-category="art" onclick="openChatDetail(7)">
+          <div class="tape-top"></div>
+          <div class="paper-card-badge">🐶 Notebook Wish • 11.08</div>
+
+          <div style="background: #FAF7F2; padding: 14px; border-radius: 12px; border: 2px solid #D4AF37;">
+            <div style="font-family: var(--font-display); font-size: 20px; color: #382C42; font-weight: 800; text-align: center;">
+              11 August • FARAZ
+            </div>
+            <div style="font-family: var(--font-cute); font-size: 13px; color: var(--accent-rose); text-anchor: center; text-align: center; margin: 4px 0;">
+              It's Your Special Day! ❤️
+            </div>
+            <ul style="font-family: var(--font-hand); font-size: 16px; color: #555; list-style: none; padding: 0;">
+              <li>♥ Endless Happiness</li>
+              <li>♥ Good Health &amp; Peace</li>
+              <li>♥ Success in Everything</li>
+              <li>♥ All Dreams Come True</li>
+            </ul>
+          </div>
+
+          <div class="paper-card-note">
+            <span>"May Allah bless you with all the happiness you deserve." 🤲🏻</span>
+            <span style="font-size: 18px;">🔍</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BENTO CARD 5: FRIENDSHIP VAULT STICKERS -->
+    <div class="bento-card bento-vault">
+      <div class="bento-vault-title">The Friendship Vault</div>
+      <div class="bento-pills-wrap">
+        <span class="bento-tag" onclick="showMemory(0)">Expert Speeches 💀</span>
+        <span class="bento-tag" onclick="showMemory(1)">Late Night Game 🎮</span>
+        <span class="bento-tag" onclick="showMemory(2)">Loyal Brother 🛡️</span>
+        <span class="bento-tag" onclick="showMemory(3)">Kiddu Drama 🧸</span>
+      </div>
+      <div style="font-size: 11px; color: var(--accent-rose); font-style: italic; margin-top: 10px;">
+        + 1000s of unforgettable chats &amp; gaming wins
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DRAGGABLE STICKERS LAYER -->
+  <div class="sticker-layer" id="sticker-container">
+    <div class="sticker stk-polaroid" style="top: 14%; left: 4%; transform: rotate(-8deg);" id="stk-1">
+      <svg viewBox="0 0 100 80" width="100%" height="80">
+        <rect width="100" height="80" fill="#D97706" rx="4"/>
+        <text x="50" y="45" font-family="'Fredoka', cursive" font-size="14" fill="#FFF" text-anchor="middle">FARAZ 🎂</text>
+      </svg>
+      <span>Besties Forever 🌟</span>
+    </div>
+
+    <div class="sticker stk-badge" style="top: 76%; left: 6%; transform: rotate(10deg);" id="stk-2">
+      🏆 Best Friend Status
+    </div>
+
+    <div class="sticker stk-emoji" style="top: 22%; right: 6%; transform: rotate(12deg);" id="stk-3">
+      🥳
+    </div>
+
+    <div class="sticker stk-badge" style="top: 82%; right: 8%; transform: rotate(-10deg); background: #52796F; color: #fff;" id="stk-4">
+      🎂 11 August
+    </div>
+  </div>
+
+  <!-- MODAL 1: FULL HEARTFELT BIRTHDAY DUA MODAL -->
+  <div class="modal-overlay" id="dua-modal">
+    <div class="modal-card">
+      <button class="close-modal-btn" onclick="closeDuaModal()">✕</button>
+      
+      <div style="font-size: 44px; margin-bottom: 8px;">✨🎂🤍</div>
+      <div class="modal-title">Happy Birthday Faraz Bhai!</div>
+      <div style="font-family: var(--font-cute); font-size: 13px; color: var(--accent-rose);">
+        11 August Birthday Prayer &amp; Wish 🤲🏻
+      </div>
+
+      <div class="modal-dua-text">
+        ✨🎂🤍 <b>HAPPY BIRTHDAY, FARAZ BHAI!</b> 🤍🎂✨<br><br>
+        On your special day, I just want to wish you a very Happy Birthday 🎉🎂🥳 and pray that this new year of your life brings you nothing but happiness, peace, success, and countless beautiful moments. ✨🌙🤍 Some people have qualities that make them special, and you are definitely one of those people. 🫶🏻✨ Your kindness, your way of understanding others, your support, your respect, and the way you stand by the people you care about are some of the things that make you a truly good person. 🤍🫂🌟<br><br>
+        May Allah always keep you surrounded by people who genuinely care about you. 🤍🫶🏻 May He protect you from every difficulty, 🤲🏻🛡️ keep every sadness away from you, and open doors of opportunities, happiness, and success for you. 🚪✨🌙 May He give you the strength to overcome every challenge, 💪🏻🤍 the patience to face every situation, and the happiness that your heart truly deserves. 🥹❤️✨<br><br>
+        My prayers for you are simple: 🤲🏻🌙 may Allah bless your life with good health, endless happiness, peace of heart, success in every step, and a future filled with beautiful memories. ✨🌸💫 May every sincere wish of yours come true at the right time. 🤍✨ May Allah keep you safe, happy, successful, and blessed always. 🤲🏻❤️🕊️<br><br>
+        Once again, Happy Birthday, Faraz Bhai! 🎂🎉🥳❤️✨ Stay the same genuine, kind, and strong person you are. 🫂🤍 May this birthday mark the beginning of your best and most beautiful chapter yet. 🌟📖✨ Allah always bless you, protect you, give you endless happiness, and keep you smiling. <b>Ameen. 🤲🏻❤️🌙🫶🏻✨🎂</b>
+      </div>
+
+      <button class="btn-pill primary" style="padding: 10px 28px; width: 100%; font-size: 14px;" onclick="closeDuaModal()">
+        Ameen! 🤲🏻💕
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CHAT DETAIL SCRAPBOOK MODAL -->
+  <div class="modal-overlay" id="chat-modal">
+    <div class="modal-card" style="text-align: left;">
+      <button class="close-modal-btn" onclick="closeChatModal()">✕</button>
+      
+      <div id="modal-chat-content">
+        <!-- Dynamically Populated -->
+      </div>
+      
+      <button class="btn-pill primary" style="margin-top: 16px; width: 100%; text-align: center; justify-content: center;" onclick="closeChatModal()">
+        Close Memory Note ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: VIRTUAL GIFT & DIGITAL SIGNATURE SURPRISE -->
+  <div class="modal-overlay" id="virtual-gift-modal">
+    <div class="modal-card" style="max-width: 500px; text-align: center;">
+      <button class="close-modal-btn" onclick="closeVirtualGiftModal()">✕</button>
+
+      <div id="gift-unopened" style="padding: 16px 0;">
+        <div style="font-size: 64px; margin-bottom: 12px; cursor: pointer; animation: pulse 1.8s infinite;" onclick="unboxGift()">
+          🎁
+        </div>
+        <div class="modal-title" style="margin-bottom: 6px;">A Special Virtual Gift for You!</div>
+        <p style="font-family: var(--font-cute); font-size: 14px; color: var(--accent-rose); margin-bottom: 16px;">
+          Tap the gift box above to unbox Faraz's 11th August Birthday Gift &amp; Sign the Card! 🌟
+        </p>
+        <button class="btn-pill primary" style="font-size: 15px; padding: 12px 28px;" onclick="unboxGift()">
+          🎁 Unbox Virtual Surprise!
+        </button>
+      </div>
+
+      <div id="gift-opened" style="display: none; padding-top: 6px;">
+        <div style="font-size: 36px; margin-bottom: 4px;">🎉🏆🎁</div>
+        <div class="modal-title" style="color: var(--accent-rose); font-size: 22px;">
+          11 August VIP Birthday Pass &amp; Friendship Trophy!
+        </div>
+        
+        <!-- Virtual Gift Card Artwork -->
+        <div style="background: linear-gradient(135deg, #3D405B 0%, #202336 100%); border: 2px solid var(--gold-foil); border-radius: 20px; padding: 18px; color: #fff; margin: 14px 0; text-align: center; box-shadow: 0 10px 25px rgba(217,119,6,0.25); position: relative; overflow: hidden;">
+          <div style="position: absolute; top: -10px; right: -10px; font-size: 40px; opacity: 0.15;">👑</div>
+          <div style="font-family: var(--font-cute); font-size: 11px; color: #F59E0B; letter-spacing: 2px; text-transform: uppercase;">
+            ★ VIP FRIENDSHIP CERTIFICATE ★
+          </div>
+          <div style="font-family: var(--font-display); font-size: 24px; color: #FEF3C7; margin: 6px 0; font-weight: 800;">
+            FARAZ BHAI • 11 AUGUST
+          </div>
+          <div style="font-family: var(--font-hand); font-size: 18px; color: #81B29A; margin-bottom: 8px;">
+            "Awarded Most Loyal Gaming Partner &amp; Lifetime Best Friend" 🎮🛡️
+          </div>
+          <div style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 8px 12px; font-size: 12px; color: #E2ECE9;">
+            🎁 Includes: Lifetime Free Fire Revives • Unlimited Tea &amp; Banter • Priority Friendship Hotline 🤝🏻✨
+          </div>
+        </div>
+
+        <!-- Signature Section -->
+        <div style="background: #FFFDF9; border: 1.5px dashed var(--accent-rose); border-radius: 18px; padding: 14px; margin-top: 14px;">
+          <div style="font-family: var(--font-cute); font-size: 15px; color: var(--text-dark); margin-bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <span>✍️</span> <b>Sign The Birthday Letter &amp; Card</b>
+          </div>
+          <p style="font-family: var(--font-sans); font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+            Use your finger or mouse cursor to draw your signature below:
+          </p>
+
+          <!-- Canvas controls & color selector -->
+          <div style="display: flex; gap: 8px; justify-content: center; align-items: center; margin-bottom: 8px;">
+            <span style="font-size: 12px; font-weight: 600; color: #555;">Ink:</span>
+            <button class="color-dot" style="background: #2B2D42; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2);" onclick="setPenColor('#2B2D42')"></button>
+            <button class="color-dot" style="background: #D97706; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2);" onclick="setPenColor('#D97706')"></button>
+            <button class="color-dot" style="background: #10B981; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2);" onclick="setPenColor('#10B981')"></button>
+            <button class="color-dot" style="background: #8B5CF6; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2);" onclick="setPenColor('#8B5CF6')"></button>
+            <button class="btn-pill" style="padding: 3px 10px; font-size: 11px; margin-left: 6px;" onclick="clearSignatureCanvas()">
+              🧹 Clear
+            </button>
+          </div>
+
+          <div style="position: relative; display: inline-block; background: #ffffff; border-radius: 12px; border: 1px solid rgba(0,0,0,0.12); box-shadow: inset 0 2px 6px rgba(0,0,0,0.05); overflow: hidden; touch-action: none;">
+            <canvas id="signature-canvas" width="350" height="120" style="display: block; cursor: crosshair; touch-action: none; max-width: 100%;"></canvas>
+            <div id="canvas-placeholder" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-hand); font-size: 20px; color: #ccc; pointer-events: none; white-space: nowrap;">
+              Sign here... ✍️
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px; margin-top: 12px;">
+            <button class="btn-pill primary" style="flex: 1; padding: 10px 16px; font-size: 13px;" onclick="saveAndStampSignature()">
+              ✨ Stamp Signature on Card
+            </button>
+            <button class="btn-pill" style="padding: 10px 16px; font-size: 13px;" onclick="closeVirtualGiftModal()">
+              Close 🌸
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: MINI FRIENDSHIP QUIZ -->
+  <div class="modal-overlay" id="quiz-modal">
+    <div class="modal-card" style="max-width: 500px; text-align: center;">
+      <button class="close-modal-btn" onclick="closeQuizModal()">✕</button>
+
+      <div style="font-size: 42px; margin-bottom: 6px;">🎯🎮🎂</div>
+      <div class="modal-title" style="color: var(--accent-rose); font-size: 22px; margin-bottom: 4px;">
+        How Well Do You Know Faraz?
+      </div>
+      <p style="font-family: var(--font-cute); font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+        First Card Open Challenge • 3 Fun Friendship Questions!
+      </p>
+
+      <div id="quiz-body">
+        <!-- Dynamically injected question or result screen -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: CELEBRATION MENU OVERLAY DRAWER -->
+  <div class="modal-overlay" id="menu-modal">
+    <div class="modal-card" style="max-width: 500px; text-align: center; padding: 24px 20px;">
+      <button class="close-modal-btn" onclick="closeMenuModal()">✕</button>
+
+      <div style="font-size: 38px; margin-bottom: 4px;">✨🎂🎈</div>
+      <div class="modal-title" style="color: var(--accent-rose); font-size: 22px; margin-bottom: 4px;">
+        Celebration Features &amp; Menu
+      </div>
+      <p style="font-family: var(--font-cute); font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+        Tap any birthday feature below to explore!
+      </p>
+
+      <div class="menu-grid">
+        <button class="menu-card-btn" onclick="runMenuAction(openSongModal)">
+          <div style="font-size: 26px;">🎵</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--text-dark);">Birthday Song</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Play YouTube Birthday Song 🎶</div>
+          </div>
+        </button>
+
+        <button class="menu-card-btn" onclick="runMenuAction(openDuaModal)">
+          <div style="font-size: 26px;">🤲🏻</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--text-dark);">Birthday Dua</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Special prayers &amp; wishes</div>
+          </div>
+        </button>
+
+        <button class="menu-card-btn" onclick="runMenuAction(openQuizModal)">
+          <div style="font-size: 26px;">🎯</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--text-dark);">Faraz Quiz</div>
+            <div style="font-size: 11px; color: var(--text-muted);">3 fun friendship questions</div>
+          </div>
+        </button>
+
+        <button class="menu-card-btn" onclick="runMenuAction(openVirtualGiftModal)">
+          <div style="font-size: 26px;">🎁</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--text-dark);">Virtual Gift &amp; Sign</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Unbox gift &amp; sign card</div>
+          </div>
+        </button>
+
+        <button class="menu-card-btn" onclick="runMenuAction(toggleBookAction)">
+          <div style="font-size: 26px;">📖</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--text-dark);">3D Birthday Card</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Open or close card</div>
+          </div>
+        </button>
+
+        <button class="menu-card-btn" onclick="runMenuAction(triggerWishBurst)">
+          <div style="font-size: 26px;">🎈</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--text-dark);">Send Floating Wishes</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Floating heart bubbles</div>
+          </div>
+        </button>
+
+        <button class="menu-card-btn" onclick="runMenuAction(() => scrollToSection('paper-scrapbook'))">
+          <div style="font-size: 26px;">💬</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--text-dark);">Chat Memories</div>
+            <div style="font-size: 11px; color: var(--text-muted);">View scrapbook chats</div>
+          </div>
+        </button>
+
+        <button class="menu-card-btn" onclick="runMenuAction(fireConfettiWaterfall)">
+          <div style="font-size: 26px;">🎉</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--text-dark);">Celebrate Confetti</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Launch confetti shower</div>
+          </div>
+        </button>
+
+        <button class="menu-card-btn" onclick="runMenuAction(triggerSparkleShower)">
+          <div style="font-size: 26px;">✨</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--text-dark);">Sparkle Shower</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Burst magical star sparkles</div>
+          </div>
+        </button>
+
+        <button class="menu-card-btn" onclick="runMenuAction(resetStickers)">
+          <div style="font-size: 26px;">🧹</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--text-dark);">Reset Card Stickers</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Clear draggable stickers</div>
+          </div>
+        </button>
+      </div>
+
+      <button class="btn-pill" style="margin-top: 16px; width: 100%; justify-content: center; padding: 10px; font-size: 13px;" onclick="closeMenuModal()">
+        Close Menu ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 6: YOUTUBE BIRTHDAY SONG PLAYER -->
+  <div class="modal-overlay" id="yt-song-modal">
+    <div class="modal-card" style="max-width: 560px; text-align: center; padding: 24px 20px;">
+      <button class="close-modal-btn" onclick="closeSongModal()">✕</button>
+
+      <div style="font-size: 36px; margin-bottom: 6px;">🎂🎵🎉</div>
+      <div class="modal-title" style="color: var(--accent-rose); font-size: 22px; margin-bottom: 4px;">
+        Faraz's Birthday Song 🎶
+      </div>
+      <p style="font-family: var(--font-cute); font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+        Special Birthday Song for Faraz Bhai! Play the video below to celebrate ✨
+      </p>
+
+      <!-- YOUTUBE IFRAME CONTAINER -->
+      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; box-shadow: 0 10px 30px rgba(217, 119, 6, 0.2); margin-bottom: 16px; border: 2px solid rgba(217, 119, 6, 0.3); background: #000;">
+        <iframe id="yt-song-iframe" src="" title="Faraz's Birthday Song" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 16px;"></iframe>
+      </div>
+
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <a href="https://youtu.be/rtzCyPf5aY8?si=Pca_051sNquDya_w" target="_blank" rel="noopener" class="btn-pill primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+          <span>▶</span> Open on YouTube
+        </a>
+        <button class="btn-pill" onclick="closeSongModal()">
+          Close Player ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* 1. AMBIENT BOKEH & SHIMMERING SPARKLE PARTICLES BACKGROUND */
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let burstSparkles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() { this.reset(true); }
+      reset(initial = false) {
+        this.type = Math.random() < 0.55 ? 'sparkle' : 'orb'; // 55% sparkles, 45% soft bokeh orbs
+        this.x = Math.random() * canvas.width;
+        this.y = initial ? Math.random() * canvas.height : canvas.height + Math.random() * 50;
+        
+        if (this.type === 'sparkle') {
+          this.size = Math.random() * 5 + 2.5; // 2.5px - 7.5px
+          this.speedY = Math.random() * 0.45 + 0.15;
+          this.speedX = (Math.random() - 0.5) * 0.3;
+          this.baseOpacity = Math.random() * 0.55 + 0.35;
+          this.twinkleSpeed = Math.random() * 0.05 + 0.02;
+          this.twinklePhase = Math.random() * Math.PI * 2;
+          this.color = ['#ffffff', '#ffd54f', '#f59e0b', '#feefc3', '#d4af37', '#f43f5e'][Math.floor(Math.random() * 6)];
+          this.rotation = Math.random() * Math.PI;
+          this.rotSpeed = (Math.random() - 0.5) * 0.03;
+        } else {
+          this.size = Math.random() * 8 + 3; // 3px - 11px
+          this.speedY = Math.random() * 0.6 + 0.2;
+          this.speedX = (Math.random() - 0.5) * 0.3;
+          this.baseOpacity = Math.random() * 0.3 + 0.1;
+          this.twinkleSpeed = Math.random() * 0.02 + 0.01;
+          this.twinklePhase = Math.random() * Math.PI * 2;
+          this.color = ['#fde68a', '#ffd54f', '#e2ece9', '#ffffff', '#feefc3'][Math.floor(Math.random() * 5)];
+        }
+      }
+      update() {
+        this.y -= this.speedY;
+        this.x += this.speedX + Math.sin(this.y * 0.01) * 0.2;
+        this.twinklePhase += this.twinkleSpeed;
+        if (this.type === 'sparkle') {
+          this.rotation += this.rotSpeed;
+        }
+        if (this.y < -30) this.reset();
+      }
+      draw() {
+        const currentOpacity = Math.max(0, Math.min(1, this.baseOpacity + Math.sin(this.twinklePhase) * 0.3));
+        
+        ctx.save();
+        ctx.globalAlpha = currentOpacity;
+
+        if (this.type === 'sparkle') {
+          // Draw 4-point star sparkle shape
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          const s = this.size;
+          ctx.moveTo(0, -s);
+          ctx.quadraticCurveTo(0, 0, s, 0);
+          ctx.quadraticCurveTo(0, 0, 0, s);
+          ctx.quadraticCurveTo(0, 0, -s, 0);
+          ctx.quadraticCurveTo(0, 0, 0, -s);
+          ctx.fill();
+
+          // Center glow dot
+          ctx.beginPath();
+          ctx.arc(0, 0, s * 0.3, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+        } else {
+          // Soft bokeh orb
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+    }
+
+    class BurstSparkle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 6 + 3;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 3.5 + 0.8;
+        this.speedX = Math.cos(angle) * speed;
+        this.speedY = Math.sin(angle) * speed - 0.4;
+        this.life = 1.0;
+        this.decay = Math.random() * 0.025 + 0.015;
+        this.color = ['#ffffff', '#ffd54f', '#fbbf24', '#feefc3', '#f43f5e', '#d4af37'][Math.floor(Math.random() * 6)];
+        this.rotation = Math.random() * Math.PI;
+        this.rotSpeed = (Math.random() - 0.5) * 0.12;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.speedY += 0.035; // gentle gravity
+        this.speedX *= 0.97;
+        this.life -= this.decay;
+        this.rotation += this.rotSpeed;
+      }
+      draw() {
+        if (this.life <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.life);
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        const s = this.size * this.life;
+        ctx.moveTo(0, -s);
+        ctx.quadraticCurveTo(0, 0, s, 0);
+        ctx.quadraticCurveTo(0, 0, 0, s);
+        ctx.quadraticCurveTo(0, 0, -s, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -s);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.35, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Initialize particle pool with 75 floating sparkles & orbs
+    for (let i = 0; i < 75; i++) particles.push(new Particle());
+
+    function spawnSparkleBurst(x, y, amount = 20) {
+      const cx = x !== undefined ? x : window.innerWidth / 2;
+      const cy = y !== undefined ? y : window.innerHeight / 2;
+      for (let i = 0; i < amount; i++) {
+        burstSparkles.push(new BurstSparkle(cx, cy));
+      }
+    }
+
+    function triggerSparkleShower() {
+      for (let i = 0; i < 60; i++) {
+        const rx = Math.random() * window.innerWidth;
+        const ry = Math.random() * (window.innerHeight * 0.7);
+        setTimeout(() => {
+          burstSparkles.push(new BurstSparkle(rx, ry));
+        }, i * 25);
+      }
+      playNote(880, 0.3);
+    }
+
+    // Interactive sparkle trail on cursor / touch move
+    let lastTrailTime = 0;
+    window.addEventListener('mousemove', (e) => {
+      const now = Date.now();
+      if (now - lastTrailTime > 45) {
+        lastTrailTime = now;
+        burstSparkles.push(new BurstSparkle(e.clientX, e.clientY));
+      }
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) {
+        const t = e.touches[0];
+        burstSparkles.push(new BurstSparkle(t.clientX, t.clientY));
+      }
+    }, { passive: true });
+
+    window.addEventListener('click', (e) => {
+      spawnSparkleBurst(e.clientX, e.clientY, 10);
+    });
+
+    function animateBg() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+
+      for (let i = burstSparkles.length - 1; i >= 0; i--) {
+        const b = burstSparkles[i];
+        b.update();
+        b.draw();
+        if (b.life <= 0) {
+          burstSparkles.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    /* 2. LIVE COUNTDOWN TO 11 AUGUST */
+    function updateCountdown() {
+      const now = new Date();
+      let year = now.getFullYear();
+      // Month index is 0-based: August is month 7
+      let target = new Date(year, 7, 11, 0, 0, 0);
+
+      // If today is past August 11th this year, countdown to August 11 next year
+      if (now > target && (now.getMonth() > 7 || (now.getMonth() === 7 && now.getDate() > 11))) {
+        target = new Date(year + 1, 7, 11, 0, 0, 0);
+      }
+
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('cd-days').innerText = '00';
+        document.getElementById('cd-hours').innerText = '00';
+        document.getElementById('cd-mins').innerText = '00';
+        document.getElementById('cd-secs').innerText = '00';
+        document.getElementById('cd-status').innerHTML = "<span>🎂</span> <b>IT'S FARAZ BHAI'S BIRTHDAY TODAY! 🎉</b>";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').innerText = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').innerText = String(secs).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* 3. WEB AUDIO API SYNTHESIZER (Happy Birthday Melody) */
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let musicInterval = null;
+
+    const melodyNotes = [
+      261.63, 261.63, 293.66, 261.63, 349.23, 329.63,
+      261.63, 261.63, 293.66, 261.63, 392.00, 349.23,
+      261.63, 261.63, 523.25, 440.00, 349.23, 329.63, 293.66,
+      466.16, 466.16, 440.00, 349.23, 392.00, 349.23
+    ];
+    let noteIndex = 0;
+
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    function playNote(freq, duration = 0.4) {
+      if (!audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch(e) {}
+    }
+
+    function toggleMusic() {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const disc = document.getElementById('vinyl-disc');
+      const status = document.getElementById('music-status');
+
+      if (!isPlayingMusic) {
+        isPlayingMusic = true;
+        disc.classList.add('playing');
+        status.innerText = 'Now Playing 🎵';
+        
+        noteIndex = 0;
+        playNote(melodyNotes[noteIndex], 0.5);
+        noteIndex = (noteIndex + 1) % melodyNotes.length;
+
+        musicInterval = setInterval(() => {
+          playNote(melodyNotes[noteIndex], 0.5);
+          noteIndex = (noteIndex + 1) % melodyNotes.length;
+        }, 550);
+      } else {
+        isPlayingMusic = false;
+        disc.classList.remove('playing');
+        status.innerText = 'Paused';
+        clearInterval(musicInterval);
+      }
+    }
+
+    /* 4. 3D BOOK & PAGE FLIP CONTROLLER */
+    const book = document.getElementById('birthday-book');
+    const coverPage = document.getElementById('page-cover');
+    const toggleText = document.getElementById('toggle-text');
+    let isBookOpen = false;
+
+    function openBook() {
+      if (isBookOpen) return;
+      isBookOpen = true;
+      book.classList.remove('closed');
+      book.classList.add('open');
+      coverPage.style.transform = 'rotateY(-180deg)';
+      toggleText.innerText = 'Close Card';
+      if (window.innerWidth <= 768) {
+        switchTab('letter');
+      } else {
+        switchTab('scrapbook');
+      }
+      fireConfetti();
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight / 2, 35);
+      checkQuizOnFirstOpen();
+    }
+
+    function closeBook() {
+      if (!isBookOpen) return;
+      isBookOpen = false;
+      book.classList.remove('open');
+      book.classList.add('closed');
+      coverPage.style.transform = 'rotateY(0deg)';
+      toggleText.innerText = 'Open Card';
+    }
+
+    function toggleBookAction() {
+      if (isBookOpen) closeBook(); else openBook();
+    }
+
+    const coverTarget = document.getElementById('cover-click-target');
+    if (coverTarget) coverTarget.addEventListener('click', openBook);
+
+    const toggleBookBtn = document.getElementById('btn-toggle-book');
+    if (toggleBookBtn) toggleBookBtn.addEventListener('click', () => {
+      if (isBookOpen) closeBook(); else openBook();
+    });
+
+    function switchTab(tabName) {
+      if (!isBookOpen) openBook();
+      const tabs = ['letter', 'scrapbook', 'cake', 'reasons'];
+      tabs.forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (el) el.style.display = (t === tabName) ? 'flex' : 'none';
+        const btn = document.getElementById('nav-btn-' + t);
+        if (btn) {
+          if (t === tabName) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+      });
+      playNote(440, 0.15);
+    }
+
+    /* 5. MEMORY JAR CAPSULES */
+    const memoryQuotes = [
+      "Remember Faraz Bhai saying: 'Maine AIK umer guzari in cheezou Mai...' Legend status! 😂",
+      "Late night FreeFire gaming calls and saying 'Tum khti tw ajaunga 🥹😩🤌🏻' - priceless!",
+      "When Faraz Bhai fights for his sister and carries the whole squad in battle! 🛡️",
+      "Faraz's secret superpower: Giving genuine advice, understanding others, and keeping everyone smiling!"
+    ];
+
+    function showMemory(index) {
+      const display = document.getElementById('memory-text');
+      display.style.opacity = '0';
+      setTimeout(() => {
+        display.innerText = memoryQuotes[index];
+        display.style.opacity = '1';
+      }, 150);
+      playNote(523.25, 0.2);
+    }
+
+    /* 6. CANDLE BLOWING & WISH CEREMONY */
+    let candlesBlown = [false, false, false];
+
+    function blowCandle(index) {
+      if (candlesBlown[index]) return;
+      candlesBlown[index] = true;
+      document.getElementById(`flame-${index}`).classList.add('extinguished');
+      playNote(300, 0.2);
+
+      if (candlesBlown.every(b => b === true)) {
+        setTimeout(triggerWishCeremony, 500);
+      }
+    }
+
+    function blowAllCandles() {
+      for (let i = 0; i < 3; i++) blowCandle(i);
+    }
+
+    function triggerWishCeremony() {
+      fireConfetti();
+      openDuaModal();
+    }
+
+    /* 7. DUA & CHAT MODAL CONTROLLER */
+    function openDuaModal() {
+      document.getElementById('dua-modal').classList.add('active');
+      fireConfetti();
+    }
+    function closeDuaModal() {
+      document.getElementById('dua-modal').classList.remove('active');
+    }
+
+    const btnOpenDua = document.getElementById('btn-open-dua');
+    if (btnOpenDua) btnOpenDua.addEventListener('click', openDuaModal);
+
+    const chatDetails = [
+      {
+        title: "The Senior Expert Banter 💀🤌🏻",
+        time: "1:13 PM",
+        tag: "Funny Speeches",
+        content: `
+          <div style="background: #E5DDD5; padding: 16px; border-radius: 16px; margin-bottom: 12px;">
+            <div style="background: #fff; padding: 12px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); font-size: 14px;">
+              Maine AIK umer guzari in cheezou Mai Tum ab mujy btao gye voting abusing banning kese Hoti 💀🤌🏻
+              <div style="text-align: right; font-size: 10px; color: #888; margin-top: 4px;">1:13 PM • Reactions: 😂😭 2</div>
+            </div>
+          </div>
+          <p style="font-family: var(--font-hand); font-size: 18px; color: #444;">
+            "Whenever anyone tries to teach Faraz Bhai about rules, he drops this iconic flex!" 😂
+          </p>
+        `
+      },
+      {
+        title: "Late Night FreeFire Gaming Clips 🎮",
+        time: "7:27 PM",
+        tag: "Gaming Moments",
+        content: `
+          <div style="background: #E5DDD5; padding: 16px; border-radius: 16px; margin-bottom: 12px;">
+            <div style="background: #E2F6C7; padding: 8px 12px; border-radius: 12px; margin-bottom: 6px; font-size: 13px; align-self: flex-end;">Game aa <span style="font-size: 10px; color: #888;">7:03 PM</span></div>
+            <div style="background: #fff; padding: 8px 12px; border-radius: 12px; margin-bottom: 6px; font-size: 13px;">Ok <span style="font-size: 10px; color: #888;">7:16 PM</span></div>
+            <div style="background: #E2F6C7; padding: 8px 12px; border-radius: 12px; margin-bottom: 6px; font-size: 13px;">Raat ma khelu ge ab 😒🤌🏻 <span style="font-size: 10px; color: #888;">7:26 PM</span></div>
+            <div style="background: #fff; padding: 8px 12px; border-radius: 12px; font-size: 13px;">r pro player status lgne wla <span style="font-size: 10px; color: #888;">7:27 PM</span></div>
+          </div>
+          <p style="font-family: var(--font-hand); font-size: 18px; color: #444;">
+            "Playing FreeFire together as ElvinaRose squad and showing off pro player moves!" 🎯
+          </p>
+        `
+      },
+      {
+        title: "Brotherly Protection & Fighting For Family 🤍",
+        time: "1:56 AM",
+        tag: "Support & Care",
+        content: `
+          <div style="background: #E5DDD5; padding: 16px; border-radius: 16px; margin-bottom: 12px;">
+            <div style="background: #fff; padding: 12px; border-radius: 12px; font-size: 14px; line-height: 1.5;">
+              AIK Bhan thi Jo mujha Bhai mou se khti thi Dil SE NHI or mujpr yakeen ni tah...<br><br>
+              Or uske Liye humne logou se larai tk ki usky Liye Kiya Kuch ni krha 🥹 KHEIR chorou bhana
+            </div>
+          </div>
+          <p style="font-family: var(--font-hand); font-size: 18px; color: #444;">
+            "Faraz Bhai always has your back no matter what! Pure loyalty and brotherly love." 🛡️
+          </p>
+        `
+      },
+      {
+        title: "The Battle Savior MVP 🛡️",
+        time: "2:05 AM",
+        tag: "Gaming MVP",
+        content: `
+          <div style="background: #E5DDD5; padding: 16px; border-radius: 16px; margin-bottom: 12px;">
+            <div style="background: #fff; padding: 12px; border-radius: 12px; font-size: 14px;">
+              Uska battle bcahne wla Kon tah pouchna Mai tah pouchna usse 🥹 SBSE ziada larky Maine diye or Laya sbko Mai...
+            </div>
+          </div>
+          <p style="font-family: var(--font-hand); font-size: 18px; color: #444;">
+            "The real hero who clutch saves every match and brings everyone back into the game!" 🏆
+          </p>
+        `
+      },
+      {
+        title: "Kiddu Drama & 'Khabi ni shakal dekhaunga' 🧸",
+        time: "2:15 AM",
+        tag: "Funny Drama",
+        content: `
+          <div style="background: #E5DDD5; padding: 16px; border-radius: 16px; margin-bottom: 12px;">
+            <div style="background: #E2F6C7; padding: 8px 12px; border-radius: 12px; margin-bottom: 6px; font-size: 13px;">Abhi khri thi Mai Gali nhi deinti 😒</div>
+            <div style="background: #E2F6C7; padding: 8px 12px; border-radius: 12px; margin-bottom: 6px; font-size: 13px;">Uh deserve krty</div>
+            <div style="background: #fff; padding: 8px 12px; border-radius: 12px; margin-bottom: 6px; font-size: 13px;">Ok 💔</div>
+            <div style="background: #fff; padding: 8px 12px; border-radius: 12px; margin-bottom: 6px; font-size: 13px;">Khabi ni shakal dekhaunga ab apko 😒</div>
+            <div style="background: #fff; padding: 8px 12px; border-radius: 12px; font-size: 13px;">khyl rkhye ❤️👉🏻</div>
+          </div>
+          <p style="font-family: var(--font-hand); font-size: 18px; color: #444;">
+            "The dramatic exit that lasts 10 seconds before sending 'khyl rkhye ❤️'!" 😂
+          </p>
+        `
+      },
+      {
+        title: "Tum khti tw ajaunga 🥹😩🤌🏻",
+        time: "11:39 PM",
+        tag: "Loyal Bestie",
+        content: `
+          <div style="background: #E5DDD5; padding: 16px; border-radius: 16px; margin-bottom: 12px;">
+            <div style="background: #E2F6C7; padding: 8px 12px; border-radius: 12px; margin-bottom: 6px; font-size: 13px;">Khelni ha abhi uhh ny</div>
+            <div style="background: #fff; padding: 8px 12px; border-radius: 12px; margin-bottom: 6px; font-size: 13px;">Kiya</div>
+            <div style="background: #E2F6C7; padding: 8px 12px; border-radius: 12px; margin-bottom: 6px; font-size: 13px;">Game 🙄🙄</div>
+            <div style="background: #fff; padding: 8px 12px; border-radius: 12px; font-size: 13px;">Tum khti tw ajaunga 🥹😩🤌🏻</div>
+          </div>
+          <p style="font-family: var(--font-hand); font-size: 18px; color: #444;">
+            "No matter how late or busy: 'Tum khti tw ajaunga!'" 💖
+          </p>
+        `
+      },
+      {
+        title: "11 August Faraz & Elvina Chibi Cake Scene 🎂",
+        time: "11 August",
+        tag: "Artwork",
+        content: `
+          <div style="background: #111; padding: 20px; border-radius: 16px; text-align: center; color: #fff; margin-bottom: 12px;">
+            <div style="font-family: var(--font-display); font-size: 24px; color: #F59E0B;">Happy Birthday Faraz!</div>
+            <div style="font-family: var(--font-cute); font-size: 18px; margin: 8px 0; color: #FFD54F;">Faraz &amp; Elvina • 11 August</div>
+            <p style="font-size: 13px; color: #ccc;">Cute chibi illustration celebrating Faraz Bhai's birthday with cake &amp; balloons!</p>
+          </div>
+        `
+      },
+      {
+        title: "11 August Puppy Wish Notebook 🐶",
+        time: "11 August",
+        tag: "Notebook Wish",
+        content: `
+          <div style="background: #FAF7F2; padding: 20px; border-radius: 16px; border: 2px solid #D4AF37; margin-bottom: 12px;">
+            <h3 style="font-family: var(--font-display); font-size: 22px; color: #382C42;">11 August • FARAZ</h3>
+            <p style="font-family: var(--font-cute); color: var(--accent-rose); margin: 6px 0;">It's your day! ❤️</p>
+            <p style="font-family: var(--font-sans); font-size: 14px; color: #555; line-height: 1.6;">
+              Wishing you:<br>
+              ♥ Endless Happiness<br>
+              ♥ Good Health &amp; Success<br>
+              ♥ Peace &amp; Love<br>
+              ♥ All Dreams Come True<br><br>
+              <i>May Allah bless you with all the happiness you deserve.</i> 🤲🏻
+            </p>
+          </div>
+        `
+      }
+    ];
+
+    function openChatDetail(index) {
+      const item = chatDetails[index];
+      const container = document.getElementById('modal-chat-content');
+      container.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <span style="font-family: var(--font-cute); font-size: 12px; color: var(--accent-rose); background: #FEF3C7; padding: 4px 10px; border-radius: 12px;">${item.tag}</span>
+          <span style="font-size: 12px; color: #888;">${item.time}</span>
+        </div>
+        <h3 style="font-family: var(--font-display); font-size: 20px; color: var(--text-dark); margin-bottom: 12px;">${item.title}</h3>
+        ${item.content}
+      `;
+      document.getElementById('chat-modal').classList.add('active');
+      playNote(600, 0.15);
+    }
+
+    function closeChatModal() {
+      document.getElementById('chat-modal').classList.remove('active');
+    }
+
+    function filterChats(category) {
+      const tags = document.querySelectorAll('.filter-tag');
+      tags.forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const cards = document.querySelectorAll('.paper-chat-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      playNote(400, 0.1);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* 8. DRAGGABLE STICKERS */
+    const stickers = document.querySelectorAll('.sticker');
+    let highestZIndex = 250;
+    const defaultPositions = [];
+
+    stickers.forEach((stk) => {
+      defaultPositions.push({
+        top: stk.style.top,
+        left: stk.style.left,
+        right: stk.style.right,
+        transform: stk.style.transform
+      });
+      makeDraggable(stk);
+    });
+
+    function makeDraggable(el) {
+      let active = false;
+      let currentX, currentY, initialX, initialY;
+      let xOffset = 0, yOffset = 0;
+
+      el.addEventListener('mousedown', dragStart);
+      document.addEventListener('mousemove', drag);
+      document.addEventListener('mouseup', dragEnd);
+
+      el.addEventListener('touchstart', dragStart, { passive: false });
+      document.addEventListener('touchmove', drag, { passive: false });
+      document.addEventListener('touchend', dragEnd);
+
+      function dragStart(e) {
+        highestZIndex++;
+        el.style.zIndex = highestZIndex;
+        if (e.type === 'touchstart') {
+          initialX = e.touches[0].clientX - xOffset;
+          initialY = e.touches[0].clientY - yOffset;
+        } else {
+          initialX = e.clientX - xOffset;
+          initialY = e.clientY - yOffset;
+        }
+        if (e.target === el || el.contains(e.target)) {
+          active = true;
+          playNote(600, 0.1);
+        }
+      }
+
+      function drag(e) {
+        if (!active) return;
+        e.preventDefault();
+        if (e.type === 'touchmove') {
+          currentX = e.touches[0].clientX - initialX;
+          currentY = e.touches[0].clientY - initialY;
+        } else {
+          currentX = e.clientX - initialX;
+          currentY = e.clientY - initialY;
+        }
+        xOffset = currentX;
+        yOffset = currentY;
+        el.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scale(1.08)`;
+      }
+
+      function dragEnd() {
+        if (!active) return;
+        initialX = currentX;
+        initialY = currentY;
+        active = false;
+        el.style.transform = `translate3d(${xOffset}px, ${yOffset}px, 0) scale(1)`;
+      }
+    }
+
+    function resetStickers() {
+      stickers.forEach((stk, i) => {
+        stk.style.top = defaultPositions[i].top;
+        stk.style.left = defaultPositions[i].left;
+        stk.style.right = defaultPositions[i].right;
+        stk.style.transform = defaultPositions[i].transform;
+        stk.style.zIndex = '250';
+      });
+      playNote(500, 0.2);
+    }
+
+    const btnResetStickers = document.getElementById('btn-reset-stickers');
+    if (btnResetStickers) btnResetStickers.addEventListener('click', resetStickers);
+
+    const btnConfetti = document.getElementById('btn-confetti');
+    if (btnConfetti) btnConfetti.addEventListener('click', () => {
+      fireConfettiWaterfall();
+      playNote(800, 0.3);
+    });
+
+    /* 9. IMMERSIVE LONG-RUNNING CONFETTI WATERFALL */
+    let isWaterfallRunning = false;
+    function fireConfettiWaterfall() {
+      if (typeof confetti !== 'function') return;
+
+      // Initial center burst
+      confetti({
+        particleCount: 100,
+        spread: 100,
+        origin: { y: 0.6 },
+        colors: ['#fde68a', '#ffd54f', '#e2ece9', '#d97706', '#81b29a', '#f59e0b']
+      });
+
+      if (isWaterfallRunning) return;
+      isWaterfallRunning = true;
+
+      const duration = 5 * 1000; // 5 seconds waterfall
+      const animationEnd = Date.now() + duration;
+      const colors = ['#fde68a', '#ffd54f', '#e2ece9', '#d97706', '#81b29a', '#f59e0b', '#ffffff', '#fbbf24'];
+
+      const interval = setInterval(function() {
+        const timeLeft = animationEnd - Date.now();
+
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          isWaterfallRunning = false;
+          // Grand finale burst
+          confetti({ particleCount: 140, spread: 130, origin: { y: 0.5 }, colors });
+          return;
+        }
+
+        // Waterfall stream showering across full width of viewport from top
+        confetti({
+          particleCount: 8,
+          angle: 270,
+          spread: 50,
+          origin: { x: Math.random(), y: -0.1 },
+          colors: colors,
+          ticks: 320,
+          gravity: 0.75,
+          scalar: Math.random() * 0.5 + 0.85,
+          drift: (Math.random() - 0.5) * 0.6
+        });
+
+        // Side cannon bursts from bottom corners
+        if (Math.random() < 0.3) {
+          confetti({
+            particleCount: 18,
+            angle: 60,
+            spread: 60,
+            origin: { x: 0, y: 0.8 },
+            colors
+          });
+          confetti({
+            particleCount: 18,
+            angle: 120,
+            spread: 60,
+            origin: { x: 1, y: 0.8 },
+            colors
+          });
+        }
+      }, 75);
+    }
+
+    function fireConfetti() {
+      fireConfettiWaterfall();
+    }
+
+    /* 10. DYNAMIC PHYSICAL 3D TILT ON HOVER FOR SCRAPBOOK CARDS */
+    document.querySelectorAll('.paper-chat-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (window.innerWidth <= 768) return; // keep CSS default on mobile touch
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -7; // subtle physical tilt
+        const rotateY = ((x - centerX) / centerX) * 7;
+        card.style.transform = `perspective(1000px) translateY(-8px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    /* 11. FLOATING HEART & WISH BUBBLES GENERATOR */
+    const wishList = [
+      "Stay Happy Always! 💛",
+      "You're the Best! 🌟",
+      "Always Blessed 🤲🏻",
+      "Best Friends Forever 🤝🏻",
+      "Faraz Bhai MVP! 🎮",
+      "Endless Smiles & Joy 😊",
+      "Stay Genuine & Kind 🤍",
+      "May All Wishes Come True ✨",
+      "Good Health & Success 🌸",
+      "True Friend Always 🥹❤️",
+      "Keep Shining Bright ☀️",
+      "Peace of Heart & Mind 🕊️"
+    ];
+
+    function spawnWishBubble(xOverride) {
+      const container = document.getElementById('wish-bubbles-container');
+      if (!container) return;
+
+      const wishText = wishList[Math.floor(Math.random() * wishList.length)];
+      const bubble = document.createElement('div');
+      bubble.className = 'wish-bubble';
+      bubble.innerHTML = `<span>💛</span> ${wishText}`;
+
+      // Random horizontal position (10% to 85% of screen width)
+      const leftPos = xOverride !== undefined ? xOverride : (10 + Math.random() * 75);
+      bubble.style.left = `${leftPos}%`;
+
+      // Random sway rotation angles
+      const rotStart = (Math.random() * 8 - 4).toFixed(1) + 'deg';
+      const rotMid = (Math.random() * 10 - 5).toFixed(1) + 'deg';
+      const rotEnd = (Math.random() * 12 - 6).toFixed(1) + 'deg';
+      bubble.style.setProperty('--rot-start', rotStart);
+      bubble.style.setProperty('--rot-mid', rotMid);
+      bubble.style.setProperty('--rot-end', rotEnd);
+
+      container.appendChild(bubble);
+
+      // Play audio chime
+      if (typeof playNote === 'function') {
+        playNote(520 + Math.random() * 320, 0.15);
+      }
+
+      // Automatically cleanup DOM element after animation ends
+      setTimeout(() => {
+        if (bubble && bubble.parentNode) {
+          bubble.parentNode.removeChild(bubble);
+        }
+      }, 4900);
+    }
+
+    function triggerWishBurst() {
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          spawnWishBubble();
+        }, i * 220);
+      }
+    }
+
+    // Auto spawn a welcome wish bubble 1.5 seconds after page loads
+    setTimeout(() => {
+      spawnWishBubble(50);
+    }, 1500);
+
+    /* 12. VIRTUAL GIFT & DIGITAL SIGNATURE CANVAS ENGINE */
+    let sigCanvas, sigCtx;
+    let isDrawing = false;
+    let lastX = 0, lastY = 0;
+    let penColor = '#D97706'; // default amber gold
+    let hasDrawnSignature = false;
+
+    function openVirtualGiftModal() {
+      const modal = document.getElementById('virtual-gift-modal');
+      if (modal) {
+        modal.classList.add('active');
+        setTimeout(() => {
+          initSignatureCanvas();
+        }, 100);
+      }
+    }
+
+    function closeVirtualGiftModal() {
+      const modal = document.getElementById('virtual-gift-modal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function unboxGift() {
+      const unopened = document.getElementById('gift-unopened');
+      const opened = document.getElementById('gift-opened');
+      if (unopened && opened) {
+        unopened.style.display = 'none';
+        opened.style.display = 'block';
+        fireConfettiWaterfall();
+        playNote(700, 0.2);
+        setTimeout(() => playNote(900, 0.3), 150);
+        setTimeout(() => initSignatureCanvas(), 50);
+      }
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      if (sigCtx) {
+        sigCtx.strokeStyle = penColor;
+      }
+    }
+
+    function initSignatureCanvas() {
+      sigCanvas = document.getElementById('signature-canvas');
+      if (!sigCanvas) return;
+      sigCtx = sigCanvas.getContext('2d');
+      sigCtx.lineWidth = 3.0;
+      sigCtx.lineCap = 'round';
+      sigCtx.lineJoin = 'round';
+      sigCtx.strokeStyle = penColor;
+
+      // Event listeners for Mouse
+      sigCanvas.onmousedown = (e) => startDrawing(getEventPos(e));
+      sigCanvas.onmousemove = (e) => draw(getEventPos(e));
+      sigCanvas.onmouseup = stopDrawing;
+      sigCanvas.onmouseleave = stopDrawing;
+
+      // Event listeners for Touch (preventing default scroll behavior)
+      sigCanvas.ontouchstart = (e) => {
+        if (e.touches && e.touches[0]) startDrawing(getEventPos(e.touches[0]));
+      };
+      sigCanvas.ontouchmove = (e) => {
+        if (e.touches && e.touches[0]) draw(getEventPos(e.touches[0]));
+      };
+      sigCanvas.ontouchend = stopDrawing;
+      sigCanvas.ontouchcancel = stopDrawing;
+    }
+
+    function getEventPos(e) {
+      if (!sigCanvas) return { x: 0, y: 0 };
+      const rect = sigCanvas.getBoundingClientRect();
+      const scaleX = sigCanvas.width / rect.width;
+      const scaleY = sigCanvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function startDrawing(pos) {
+      isDrawing = true;
+      lastX = pos.x;
+      lastY = pos.y;
+      hasDrawnSignature = true;
+      const ph = document.getElementById('canvas-placeholder');
+      if (ph) ph.style.display = 'none';
+    }
+
+    function draw(pos) {
+      if (!isDrawing || !sigCtx) return;
+      sigCtx.beginPath();
+      sigCtx.moveTo(lastX, lastY);
+      sigCtx.lineTo(pos.x, pos.y);
+      sigCtx.stroke();
+      lastX = pos.x;
+      lastY = pos.y;
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    function clearSignatureCanvas() {
+      if (!sigCanvas || !sigCtx) return;
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+      hasDrawnSignature = false;
+      const ph = document.getElementById('canvas-placeholder');
+      if (ph) ph.style.display = 'block';
+    }
+
+    function saveAndStampSignature() {
+      if (!sigCanvas) return;
+      if (!hasDrawnSignature) {
+        spawnWishBubble();
+        return;
+      }
+
+      const dataUrl = sigCanvas.toDataURL('image/png');
+
+      // Update all stamped signature containers
+      document.querySelectorAll('.stamped-sig-box').forEach(box => {
+        box.style.display = 'block';
+      });
+      document.querySelectorAll('.stamped-signature-img').forEach(img => {
+        img.src = dataUrl;
+      });
+
+      // Save to localStorage for persistent card signatures
+      try {
+        localStorage.setItem('elvina_faraz_signature_stamp', dataUrl);
+      } catch(e) {}
+
+      // Fire celebratory burst & audio
+      fireConfettiWaterfall();
+      playNote(880, 0.25);
+
+      // Close modal
+      setTimeout(() => {
+        closeVirtualGiftModal();
+      }, 400);
+    }
+
+    // Auto-restore saved signature stamp from localStorage if available
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedSig = localStorage.getItem('elvina_faraz_signature_stamp');
+        if (savedSig) {
+          document.querySelectorAll('.stamped-sig-box').forEach(box => {
+            box.style.display = 'block';
+          });
+          document.querySelectorAll('.stamped-signature-img').forEach(img => {
+            img.src = savedSig;
+          });
+        }
+      } catch(e) {}
+    });
+
+    /* 13. MINI 'HOW WELL DO YOU KNOW FARAZ' QUIZ */
+    const quizQuestions = [
+      {
+        question: "What is Faraz Bhai's iconic response when asked to play a game late at night? 🎮",
+        options: [
+          "Mujhe bohot neend aa rahi hai",
+          "Tum khti tw ajaunga 🥹😩🤌🏻",
+          "Mai aab kabhi game nahi khelunga"
+        ],
+        correct: 1,
+        fact: "No matter how busy or tired, Faraz Bhai always arrives for gaming!"
+      },
+      {
+        question: "What dramatic exit line does Faraz Bhai send in kiddu fights right before 'khyl rkhye ❤️'? 🧸",
+        options: [
+          "Khabi ni shakal dekhaunga ab apko 😒",
+          "Mera phone toot gaya",
+          "Mai Instagram delete kar raha hoon"
+        ],
+        correct: 0,
+        fact: "The famous 10-second dramatic exit that always ends with care!"
+      },
+      {
+        question: "What special date marks Faraz & Elvina's bestie celebration? 🎂✨",
+        options: [
+          "1 January",
+          "14 February",
+          "11 August 🎂"
+        ],
+        correct: 2,
+        fact: "11 August is the legendary birthday & friendship celebration day!"
+      }
+    ];
+
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let hasTriggeredFirstCardQuiz = false;
+
+    function checkQuizOnFirstOpen() {
+      if (hasTriggeredFirstCardQuiz) return;
+      hasTriggeredFirstCardQuiz = true;
+      try {
+        const done = localStorage.getItem('faraz_quiz_done');
+        if (!done) {
+          setTimeout(() => {
+            openQuizModal();
+          }, 600);
+        }
+      } catch(e) {
+        setTimeout(() => {
+          openQuizModal();
+        }, 600);
+      }
+    }
+
+    function openQuizModal() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      renderQuizStep();
+      const modal = document.getElementById('quiz-modal');
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeQuizModal() {
+      const modal = document.getElementById('quiz-modal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function renderQuizStep() {
+      const body = document.getElementById('quiz-body');
+      if (!body) return;
+
+      if (currentQuizIndex >= quizQuestions.length) {
+        // Quiz complete screen
+        try {
+          localStorage.setItem('faraz_quiz_done', 'true');
+        } catch(e) {}
+
+        fireConfettiWaterfall();
+
+        body.innerHTML = `
+          <div style="background: rgba(254, 243, 199, 0.6); border: 2px solid var(--accent-rose); border-radius: 20px; padding: 20px; margin-bottom: 16px;">
+            <div style="font-size: 48px; margin-bottom: 8px;">🏆✨</div>
+            <h3 style="font-family: var(--font-display); font-size: 22px; color: var(--text-dark); margin-bottom: 6px;">
+              Quiz Score: ${quizScore} / ${quizQuestions.length}!
+            </h3>
+            <p style="font-family: var(--font-cute); font-size: 15px; color: var(--accent-rose); margin-bottom: 8px;">
+              ${quizScore === 3 ? "100% Ultimate Bestie Level! You know Faraz Bhai inside out! 💖" : "Awesome score! You're a true loyal friend! 🌸"}
+            </p>
+            <p style="font-family: var(--font-sans); font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+              Thank you for testing your friendship bond. Now enjoy the birthday card and unbox your virtual gift!
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <button class="btn-pill primary" style="padding: 10px 20px;" onclick="closeQuizModal(); openVirtualGiftModal();">
+              🎁 Unbox Virtual Gift &amp; Sign Card
+            </button>
+            <button class="btn-pill" style="padding: 10px 16px;" onclick="openQuizModal()">
+              🔄 Retake Quiz
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = quizQuestions[currentQuizIndex];
+      let optionsHtml = '';
+
+      q.options.forEach((opt, idx) => {
+        optionsHtml += `
+          <button class="quiz-option-btn" style="width: 100%; text-align: left; background: #ffffff; border: 1.5px solid rgba(61,64,91,0.15); border-radius: 14px; padding: 12px 16px; margin-bottom: 10px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--text-dark); cursor: pointer; transition: all 0.2s;" onclick="answerQuiz(${idx})">
+            <span style="font-weight: 700; color: var(--accent-rose); margin-right: 8px;">${['A', 'B', 'C'][idx]}.</span> ${opt}
+          </button>
+        `;
+      });
+
+      body.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 12px; font-weight: 600; color: var(--text-muted);">
+          <span>Question ${currentQuizIndex + 1} of ${quizQuestions.length}</span>
+          <span style="color: var(--accent-rose);">Progress: ${Math.round(((currentQuizIndex) / quizQuestions.length) * 100)}%</span>
+        </div>
+        <div style="background: #FFFDF9; border: 1px solid rgba(217, 119, 6, 0.2); border-radius: 16px; padding: 16px; margin-bottom: 14px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <div style="font-family: var(--font-cute); font-size: 16px; color: var(--text-dark); line-height: 1.4;">
+            ${q.question}
+          </div>
+        </div>
+        <div>
+          ${optionsHtml}
+        </div>
+      `;
+    }
+
+    function answerQuiz(selectedIndex) {
+      const q = quizQuestions[currentQuizIndex];
+      const buttons = document.querySelectorAll('.quiz-option-btn');
+      
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.style.background = '#DCF8C6';
+          btn.style.borderColor = '#10B981';
+          btn.style.color = '#065F46';
+        } else if (idx === selectedIndex && idx !== q.correct) {
+          btn.style.background = '#FEE2E2';
+          btn.style.borderColor = '#EF4444';
+          btn.style.color = '#991B1B';
+        }
+      });
+
+      if (selectedIndex === q.correct) {
+        quizScore++;
+        playNote(784, 0.2);
+        spawnWishBubble();
+      } else {
+        playNote(300, 0.2);
+      }
+
+      setTimeout(() => {
+        currentQuizIndex++;
+        renderQuizStep();
+      }, 1100);
+    }
+
+    /* 14. CELEBRATION MENU OVERLAY DRAWER CONTROLLER */
+    function openMenuModal() {
+      const modal = document.getElementById('menu-modal');
+      if (modal) {
+        modal.classList.add('active');
+        playNote(520, 0.15);
+      }
+    }
+
+    function closeMenuModal() {
+      const modal = document.getElementById('menu-modal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function runMenuAction(actionFn) {
+      closeMenuModal();
+      setTimeout(() => {
+        if (typeof actionFn === 'function') actionFn();
+      }, 250);
+    }
+
+    /* 15. YOUTUBE BIRTHDAY SONG PLAYER CONTROLLER */
+    function openSongModal() {
+      const modal = document.getElementById('yt-song-modal');
+      const iframe = document.getElementById('yt-song-iframe');
+      if (modal && iframe) {
+        if (!iframe.src || iframe.src === 'about:blank' || !iframe.src.includes('rtzCyPf5aY8')) {
+          iframe.src = "https://www.youtube.com/embed/rtzCyPf5aY8?autoplay=1&rel=0";
+        }
+        modal.classList.add('active');
+        const disc = document.getElementById('vinyl-disc');
+        if (disc) disc.classList.add('playing');
+        const status = document.getElementById('music-status');
+        if (status) status.innerText = 'Now Playing YouTube Song 🎵';
+        playNote(659, 0.2);
+        spawnSparkleBurst(window.innerWidth / 2, window.innerHeight / 2, 25);
+      }
+    }
+
+    function closeSongModal() {
+      const modal = document.getElementById('yt-song-modal');
+      const iframe = document.getElementById('yt-song-iframe');
+      if (modal) modal.classList.remove('active');
+      if (iframe) {
+        iframe.src = "";
+      }
+      const disc = document.getElementById('vinyl-disc');
+      if (disc) disc.classList.remove('playing');
+      const status = document.getElementById('music-status');
+      if (status) status.innerText = 'Tap to Listen & Watch YouTube Video';
+    }
+  </script>
+</body>
+</html>

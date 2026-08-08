@@ -1,0 +1,6 @@
+{
+  "name": "Faraz's Birthday Card",
+  "description": "Interactive 3D birthday card and memory book from Elvina to Faraz with draggable stickers and music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
